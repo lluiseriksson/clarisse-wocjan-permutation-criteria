@@ -1,0 +1,16 @@
+import ClarisseWocjan
+
+#print axioms ClarisseWocjan.swapFL_involutive
+#print axioms ClarisseWocjan.swapHT_involutive
+#print axioms ClarisseWocjan.swapFL_swapHT_comm
+#print axioms ClarisseWocjan.klein4_act_mul
+#print axioms ClarisseWocjan.cwEq_refl
+#print axioms ClarisseWocjan.cwEq_symm
+#print axioms ClarisseWocjan.cwEq_trans
+#print axioms ClarisseWocjan.burnsideN_values
+#print axioms ClarisseWocjan.theorem2_combinatorial_exhaustion
+#print axioms ClarisseWocjan.theorem3_qubit_case1a_split
+#print axioms ClarisseWocjan.theorem3_qubit_combinatorial_exhaustion
+#print axioms ClarisseWocjan.block1_rhoC_projector_and_ppt
+#print axioms ClarisseWocjan.block1_rhoC_realignment_spectrum
+#print axioms ClarisseWocjan.witness_block_strict_inequalities
