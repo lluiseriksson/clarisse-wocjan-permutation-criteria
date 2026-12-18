@@ -73,8 +73,10 @@ def main():
     assert "A045723" in tex, "Missing correct OEIS A045723"
     assert "331-345" in tex, "Missing corrected Wocjan-Horodecki page range 331-345"
     assert "0.413659" in tex and "0.413660" not in tex, "Purity must round to 0.413659"
-    cubic_roots = mp.polyroots([mp.mpf(1), mp.mpf(-32), mp.mpf(196), mp.mpf(-256)])
-    unfilt_val = sum(mp.sqrt(r.real) for r in cubic_roots) / 8
+    f_cub = lambda x: x**3 - 32 * x**2 + 196 * x - 256
+    cubic_roots = [mp.findroot(f_cub, x0) for x0 in (mp.mpf("1.8"), mp.mpf("5.6"), mp.mpf("24.6"))]
+    assert abs(sum(cubic_roots) - 32) < mp.mpf("1e-100")
+    unfilt_val = sum(mp.sqrt(r) for r in cubic_roots) / 8
     assert f"{float(unfilt_val):.9f}" == "1.086490824"
     assert "1.086490824" in tex, "Missing verified unfiltered Shifts norm 1.086490824"
 

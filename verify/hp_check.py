@@ -158,8 +158,11 @@ def main():
     A_sh = 4 * (mp.eye(8) - P_upb)
     # Check unfiltered Shifts UPB state across all 3 single-realignment cuts against exact cubic roots
     rho_shifts = A_sh / 16
-    cubic_roots = mp.polyroots([mp.mpf(1), mp.mpf(-32), mp.mpf(196), mp.mpf(-256)])
-    exact_unfilt = sum(mp.sqrt(r.real) for r in cubic_roots) / 8
+    f_cub = lambda x: x**3 - 32 * x**2 + 196 * x - 256
+    cubic_roots = [mp.findroot(f_cub, x0) for x0 in (mp.mpf("1.8"), mp.mpf("5.6"), mp.mpf("24.6"))]
+    assert abs(sum(cubic_roots) - 32) < mp.mpf("1e-100")
+    assert abs(cubic_roots[0] * cubic_roots[1] * cubic_roots[2] - 256) < mp.mpf("1e-100")
+    exact_unfilt = sum(mp.sqrt(r) for r in cubic_roots) / 8
     for ucfg in (("H", "T", "F"), ("F", "H", "T"), ("H", "F", "T")):
         check_close(f"||unfilt Shifts {''.join(ucfg)}||_1", trace_norm_mp(perm_mat_mp(rho_shifts, 2, 3, ucfg)), exact_unfilt)
 
