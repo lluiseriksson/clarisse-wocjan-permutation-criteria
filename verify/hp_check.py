@@ -65,13 +65,22 @@ def perm_mat_mp(rho, d, r, cfg):
     return M
 
 
+_MAX_CLOSED_ERR = mp.mpf(0)
+
+
 def check_close(name, val, exact_val, tol="1e-50"):
+    global _MAX_CLOSED_ERR
     diff = abs(val - exact_val)
     assert diff < mp.mpf(tol), f"{name}: |{val} - {exact_val}| = {diff}"
+    if diff > _MAX_CLOSED_ERR:
+        _MAX_CLOSED_ERR = diff
     print(f"  {name:34s} = {mp.nstr(val, 15)} (err={mp.nstr(diff, 3)}) PASS")
+    return diff
 
 
 def main():
+    global _MAX_CLOSED_ERR
+    _MAX_CLOSED_ERR = mp.mpf(0)
     print("=== 50+-digit mpmath verification (working mp.dps = 110, tol = 1e-50) ===")
 
     # Block 1: rho_c (3x3)
@@ -147,24 +156,43 @@ def main():
         + (outer_mp([1, 1], [0, 1], [1, -1]) + outer_mp([0, 1], [1, -1], [1, 1]) + outer_mp([1, -1], [1, 1], [0, 1])) / 4
     )
     A_sh = 4 * (mp.eye(8) - P_upb)
+    # Check unfiltered Shifts UPB state across all 3 single-realignment cuts against exact cubic roots
+    rho_shifts = A_sh / 16
+    cubic_roots = mp.polyroots([mp.mpf(1), mp.mpf(-32), mp.mpf(196), mp.mpf(-256)])
+    exact_unfilt = sum(mp.sqrt(r.real) for r in cubic_roots) / 8
+    for ucfg in (("H", "T", "F"), ("F", "H", "T"), ("H", "F", "T")):
+        check_close(f"||unfilt Shifts {''.join(ucfg)}||_1", trace_norm_mp(perm_mat_mp(rho_shifts, 2, 3, ucfg)), exact_unfilt)
+
     f_vec = [a * b * c for a in (2, 5) for b in (2, 1) for c in (2, 3)]
     B_sh = mp.matrix([[A_sh[i, j] * f_vec[i] * f_vec[j] for j in range(8)] for i in range(8)])
     tr_B = sum(B_sh[i, i] for i in range(8))
     assert tr_B == 3977
     rho_sh = B_sh / tr_B
 
+    def canon3(c):
+        sw_fl = lambda x: tuple({"F": "L", "L": "F"}.get(ch, ch) for ch in x)
+        sw_ht = lambda x: tuple({"H": "T", "T": "H"}.get(ch, ch) for ch in x)
+        return min(c, sw_fl(c), sw_ht(c), sw_fl(sw_ht(c)))
+
+    orbit_vals = {}
     max_other_nonpt = mp.mpf(0)
     htf_val = None
     for cfg in product("FLHT", repeat=3):
         val = trace_norm_mp(perm_mat_mp(rho_sh, 2, 3, cfg))
+        rep = canon3(cfg)
+        if rep not in orbit_vals:
+            orbit_vals[rep] = val
+        else:
+            assert abs(val - orbit_vals[rep]) < mp.mpf("1e-50")
         if cfg in (("H", "T", "F"), ("H", "T", "L"), ("T", "H", "F"), ("T", "H", "L")):
             assert val > mp.mpf("1.0167"), f"Expected >1 for {cfg}, got {val}"
             if htf_val is None:
                 htf_val = val
-            else:
-                assert abs(val - htf_val) < mp.mpf("1e-50")
         elif all(ch in "FL" for ch in cfg):
-            assert abs(val - 1) < mp.mpf("1e-50"), f"Expected PPT=1 for {cfg}, got {val}"
+            diff_pt = abs(val - 1)
+            assert diff_pt < mp.mpf("1e-50"), f"Expected PPT=1 for {cfg}, got {val}"
+            if diff_pt > _MAX_CLOSED_ERR:
+                _MAX_CLOSED_ERR = diff_pt
         else:
             assert val < mp.mpf("0.984"), f"Expected <0.984 for {cfg}, got {val}"
             if val > max_other_nonpt:
@@ -185,7 +213,9 @@ def main():
     check_close("||2R_(12|34)(rho_c4)||_1 (HHTT)", trace_norm_mp(perm_mat_mp(rho_c4, 2, 4, ("H", "H", "T", "T"))), mp.mpf(7) / 6)
     check_close("||T_34(rho_c4)||_1 (FFLL)", trace_norm_mp(perm_mat_mp(rho_c4, 2, 4, ("F", "F", "L", "L"))), mp.mpf(1))
 
+    print(f"MAX_CLOSED_FORM_ERR = {mp.nstr(_MAX_CLOSED_ERR, 4)}")
     print("HP_ALL_PASS")
+    return _MAX_CLOSED_ERR
 
 
 if __name__ == "__main__":

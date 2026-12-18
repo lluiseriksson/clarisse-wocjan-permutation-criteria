@@ -25,7 +25,7 @@ if VERIFY_DIR not in sys.path:
 
 import verify_zero_float as vzf  # noqa: E402
 
-mp.mp.dps = 80
+mp.mp.dps = 110
 
 
 def mp_trace_norm_from_q(M_q):
@@ -129,14 +129,17 @@ def make_fig1():
 
 
 def make_fig2():
-    # Exact mpmath values for all 6 building blocks
-    # (label, detecting norm > 1, max competing norm <= 1)
+    # Exact mpmath values for all 6 building blocks:
+    # (label, detecting norm > 1, TRUE max allowed competing norm <= 1)
+    # Note: Blocks 1, 2, 3, 5, 6 all allow competing roles with trace norm = 1
+    # (e.g. FF/LL for Blocks 1, 2, 5; HTHT for Block 3; PT/id for Block 6);
+    # only Block 4 has a strict gap below 1 for its competing role (HTFL).
     blocks = [
-        (r"$\rho_c$ ($3{\times}3$)", float(mp.mpf(7) / 6), float(mp.mpf(1))),
-        (r"$\rho_{\mathrm{PT}}^{(2)}$ ($2{\times}2$)", float((2 + mp.sqrt(5)) / 4), float((1 + 2 * mp.sqrt(2)) / 4)),
+        (r"$\rho_c$ ($3{\times}3$)", float(mp.mpf(7) / 6), 1.0),
+        (r"$\rho_{\mathrm{PT}}^{(2)}$ ($2{\times}2$)", float((2 + mp.sqrt(5)) / 4), 1.0),
         (r"$\rho_{2\mathrm{Bell}}$ ($2^4$)", 2.0, 1.0),
         (r"$\omega_4$ ($2^4$)", float(mp.mpf(11) / 10), float((7 + 2 * mp.sqrt(2)) / 10)),
-        (r"$\rho_W(1/2)$ ($2{\times}2$)", float(mp.mpf(5) / 4), float(mp.sqrt(14) / 4)),
+        (r"$\rho_W(1/2)$ ($2{\times}2$)", float(mp.mpf(5) / 4), 1.0),
     ]
 
     # Compute exact mpmath norms for all 20 Z2 x Z2 orbits of rho_Shifts^filt
@@ -195,7 +198,7 @@ def make_fig2():
     ax1.set_yticks(y_pos)
     ax1.set_yticklabels(labels, fontsize=9.0)
     ax1.invert_yaxis()
-    ax1.set_xlim(0.78, 2.22)
+    ax1.set_xlim(0.90, 2.22)
     ax1.set_xlabel(r"Permutation trace norm $\Vert\Lambda_C(\rho)\Vert_1$", fontsize=10)
     ax1.set_title("(a) Separation margins across all 6 building blocks", fontsize=10.3, fontweight="bold")
     ax1.grid(True, axis="x", ls=":", alpha=0.45)
@@ -218,20 +221,20 @@ def make_fig2():
     ax2.bar(x_idx, vals_b, color=cols_b, width=0.72, edgecolor="none")
     ax2.axhline(1.0, color="#222222", ls="--", lw=1.2)
     primal_lb = float(Fraction(200391, 198850))
-    ax2.axhline(primal_lb, color="#c1121f", ls=":", lw=1.2, label=r"Primal LB $200391/198850 \approx 1.0077$")
+    ax2.axhline(primal_lb, color="#c1121f", ls=":", lw=1.2)
     ax2.set_xticks(x_idx)
     ax2.set_xticklabels(lbls_b, rotation=65, ha="right", fontsize=7.5)
     ax2.set_ylim(0.55, 1.055)
-    ax2.set_ylabel(r"Exact trace norm $\Vert\Lambda_{\omega}(\rho_{\mathrm{Shifts}}^{\mathrm{filt}})\Vert_1$", fontsize=9.5)
+    ax2.set_ylabel(r"Numerical trace norm $\Vert\Lambda_{\omega}(\rho_{\mathrm{Shifts}}^{\mathrm{filt}})\Vert_1$", fontsize=9.3)
     ax2.set_title(r"(b) All 20 $\mathbb{Z}_2{\times}\mathbb{Z}_2$ orbits of $\rho_{\mathrm{Shifts}}^{\mathrm{filt}}$ (64 configs)", fontsize=10.0, fontweight="bold")
     ax2.grid(True, axis="y", ls=":", alpha=0.45)
     handles = [
-        mpatches.Patch(color="#e63946", label="Unique detecting orbit (HTF)"),
+        mpatches.Patch(color="#e63946", label="Detecting orbit HTF (num. 1.0167)"),
         mpatches.Patch(color="#6c757d", label="4 PT / id orbits (= 1, exact PPT)"),
-        mpatches.Patch(color="#2a9d8f", label="15 non-PT orbits (< 0.9836, dual-certified)"),
-        plt.Line2D([0], [0], color="#c1121f", ls=":", lw=1.2, label=r"Exact primal LB $200391/198850$"),
+        mpatches.Patch(color="#2a9d8f", label=r"15 non-PT orbits (num. $\leq 0.9836$; cert. $\leq 0.9951$)"),
+        plt.Line2D([0], [0], color="#c1121f", ls=":", lw=1.2, label=r"Primal LB $200391/198850 > 1.0077495$"),
     ]
-    ax2.legend(handles=handles, loc="lower left", frameon=True, fontsize=7.3)
+    ax2.legend(handles=handles, loc="lower left", frameon=True, fontsize=6.9)
 
     out2 = os.path.join(PAPER_DIR, "fig2_witness_spectra.pdf")
     fig.savefig(out2, dpi=300)

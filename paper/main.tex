@@ -36,6 +36,7 @@
 \newcommand{\cH}{\mathcal{H}}
 \newcommand{\cT}{\mathcal{T}}
 \newcommand{\norm}[1]{\|#1\|_1}
+\newcommand{\opnorm}[1]{\|#1\|_\infty}
 \newcommand{\ket}[1]{|#1\rangle}
 \newcommand{\bra}[1]{\langle#1|}
 \newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
@@ -51,17 +52,17 @@
 \maketitle
 
 \begin{abstract}
-Clarisse and Wocjan [\emph{Quantum Inf.\ Comput.}\ \textbf{6}(3), 277-288 (2006)] proved that the number of non-trivial inequivalent multipartite permutation separability criteria on $r \ge 2$ equal-dimensional subsystems is bounded above by $N(r) = \frac{1}{4}\bigl[\binom{2r}{r} + 2^r + \binom{r}{r/2}\mathbf{1}_{r\text{ even}}\bigr] - 1$ (their Theorem~3), proved operational independence for $r \in \{2,3\}$, verified $r = 4$ with random numerical searches over four qubits, and conjectured that all $N(r)$ criteria are genuinely independent for every $r \ge 2$. We resolve this conjecture completely and unconditionally for all $r \ge 2$, and determine the exact minimum equal local dimension $d_{\min}^{\mathrm{op}}(r)$ at which full operational independence holds. First (Theorem~1), we establish an explicit bijection between the Clarisse-Wocjan equivalence classes and $\Z_2 \times \Z_2$-orbits of balanced four-part partitions $(F,L,H,T)$ of $\{1,\dots,r\}$ with $|H|=|T|$, yielding a direct Burnside proof of $N(r)$ together with exact rectangular tensor-product multiplicativity and pure-state Schmidt-sum factorization laws. Second (Theorem~2), we prove that for every $r \ge 2$, every equal local dimension $d \ge 3$, and every ordered pair $(C_1,C_2)$ of distinct non-trivial criteria, there exists an explicit $r$-partite quantum state $\rho$ on $(\C^d)^{\otimes r}$, supported on at most four active parties and built from four fixed exact-rational building blocks padded with pure product ancillas $\ket{0}\bra{0}$, such that $\norm{\Lambda_{C_1}(\rho)} > 1$ and $\norm{\Lambda_{C_2}(\rho)} \le 1$. Third (Theorem~3), we establish the sharp local-dimension dichotomy $d_{\min}^{\mathrm{op}}(2) = 3$ and $d_{\min}^{\mathrm{op}}(r) = 2$ for every $r \ge 3$: although operational independence fails at $(r,d)=(2,2)$ because the partial transpose strictly dominates realignment on $\C^2 \otimes \C^2$ (while Definition-1 norm distinction still holds), pure qubits $(\C^2)^{\otimes r}$ already achieve full operational independence across all $N(r)$ criteria for every $r \ge 3$ via six fixed exact-rational qubit building blocks, including a locally filtered three-qubit Shifts unextendible product basis state certified across all $64$ three-party role assignments by exact rational primal contraction and matrix Cauchy-Schwarz duals. All universal all-$r$ combinatorial exhaustion lemmas are mechanized in Lean~4.36.0 (\texttt{Init}-only, standard axioms $\subseteq\{\texttt{propext},\texttt{Quot.sound}\}$), and all spectral and finite-range certificates are verified in exact rational arithmetic (AST zero-float) and to $50$-digit precision.
+Clarisse and Wocjan [\emph{Quantum Inf.\ Comput.}\ \textbf{6}(3), 277-288 (2006)] proved that the number of non-trivial inequivalent multipartite permutation separability criteria on $r \ge 2$ equal-dimensional subsystems is bounded above by $N(r) = \frac{1}{4}\bigl[\binom{2r}{r} + 2^r + \binom{r}{r/2}\mathbf{1}_{r\text{ even}}\bigr] - 1$ (their Theorem~3), proved operational independence for $r \in \{2,3\}$, verified $r = 4$ using partial analytic arguments and random numerical searches over four qubits, and conjectured that all $N(r)$ criteria are genuinely independent for every $r \ge 2$. We resolve the operational-independence conjecture completely and unconditionally for every $r \ge 2$, and determine the exact minimum equal local dimension $d_{\min}^{\mathrm{op}}(r)$ at which full ordered-pair operational independence holds. First (Theorem~\ref{thm:classification}), we establish an explicit bijection between the Clarisse-Wocjan equivalence classes and $\Z_2 \times \Z_2$-orbits of balanced four-part partitions $(F,L,H,T)$ of $\{1,\dots,r\}$ (allowing empty parts) with $|H|=|T|$, yielding a direct Burnside proof of $N(r)$ together with rectangular tensor-product multiplicativity and pure-state Schmidt-sum factorization laws. Second (Theorem~\ref{thm:main_d3}), we prove that for every $r \ge 2$, every equal local dimension $d \ge 3$, and every ordered pair $(C_1,C_2)$ of distinct non-trivial criteria, there exists an explicit $r$-partite density matrix $\rho$ on $(\C^d)^{\otimes r}$, supported on at most four active parties and built from four fixed exact-rational building blocks padded with pure product ancillas $\ket{0}\bra{0}$, such that $\norm{\Lambda_{C_1}(\rho)} > 1$ and $\norm{\Lambda_{C_2}(\rho)} \le 1$. Third (Theorem~\ref{thm:dichotomy}), we establish the sharp local-dimension dichotomy $d_{\min}^{\mathrm{op}}(2) = 3$ and $d_{\min}^{\mathrm{op}}(r) = 2$ for every $r \ge 3$: although operational independence fails at $(r,d)=(2,2)$ because the partial transpose strictly dominates realignment on $\C^2 \otimes \C^2$ (while Definition-1 norm distinction still holds), qubit-only systems $(\C^2)^{\otimes r}$ with mixed density matrices achieve full operational independence across all $N(r)$ criteria for every $r \ge 3$ via six fixed exact-rational qubit building blocks, including a locally filtered three-qubit Shifts unextendible product basis state certified across all $64$ three-party role assignments by an exact rational primal contraction and matrix Cauchy-Schwarz duals. All universal all-$r$ combinatorial exhaustion lemmas are mechanized in Lean~4.36.0 (\texttt{Init}-only, verified axiom footprint $\{\texttt{propext}\} \subsetneq \{\texttt{propext},\texttt{Quot.sound}\}$), and the spectral, permutation-coset, and finite-range certificates are checked in exact rational arithmetic and high-precision \texttt{mpmath}.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Permutation separability criteria form one of the cleanest and most broadly used families of operational entanglement tests in quantum information theory. Following the partial transpose criterion of Peres~\cite{Peres96} and the Horodecki family~\cite{HHH96}, and the computable cross-norm or realignment criterion of Rudolph~\cite{Rudolph03} and Chen and Wu~\cite{ChenWu03}, Horodecki, Horodecki, and Horodecki~\cite{HHH06} unified both tests by observing that every index permutation $\sigma \in S_{2r}$ acting on the matrix entries of an $r$-partite density matrix $\rho$ on $(\C^d)^{\otimes r}$ defines a linear map $\Lambda_\sigma$ that is contractive in trace norm on all product states: every separable state satisfies $\norm{\Lambda_\sigma(\rho)} \le 1$, so $\norm{\Lambda_\sigma(\rho)} > 1$ certifies entanglement.
+Permutation separability criteria form one of the cleanest and most widely studied families of operational entanglement tests in quantum information theory. Following the partial transpose criterion of Peres~\cite{Peres96} and Horodecki, Horodecki, and Horodecki~\cite{HHH96}, and the computable cross-norm or realignment criterion of Rudolph~\cite{Rudolph03} and Chen and Wu~\cite{ChenWu03}, Horodecki, Horodecki, and Horodecki~\cite{HHH06} unified both tests by observing that every index permutation $\sigma \in S_{2r}$ acting on the matrix entries of an $r$-partite density matrix $\rho$ on $(\C^d)^{\otimes r}$ defines a linear map $\Lambda_\sigma$ that is contractive in trace norm on all product states: every separable state satisfies $\norm{\Lambda_\sigma(\rho)} \le 1$, so $\norm{\Lambda_\sigma(\rho)} > 1$ certifies entanglement.
 
-Because $|S_{2r}| = (2r)!$ grows super-exponentially while many permutations yield identical trace norms, classifying the truly independent criteria became a central structural problem. Wocjan and Horodecki~\cite{WocjanHorodecki05} characterized all \emph{combinatorially independent} criteria, defined by requiring $\norm{\Lambda_\sigma(A)} = \norm{\Lambda_\mu(A)}$ for all linear operators $A$ (not necessarily Hermitian). They showed that the group $\cT \le S_{2r}$ of norm-preserving permutations yields right cosets $S_{2r}/\cT$ of cardinality $\frac{1}{2}\binom{2r}{r}$ (including the trivial identity class), represented graphically by disjoint configurations of arrows, loops, and free vertices.
+Because $|S_{2r}| = (2r)!$ grows super-exponentially while many permutations yield identical trace norms, classifying the truly independent criteria became a central structural problem. Wocjan and Horodecki~\cite{WocjanHorodecki05} characterized all \emph{combinatorially independent} criteria, defined by requiring $\norm{\Lambda_\sigma(A)} = \norm{\Lambda_\mu(A)}$ for all linear operators $A$ (not necessarily Hermitian). They showed (Lemmas~1 and~2 of~\cite{WocjanHorodecki05}; summarized as Theorem~1 of~\cite{ClarisseWocjan06}) that the group $\cT \le S_{2r}$ of norm-preserving permutations yields $\frac{1}{2}\binom{2r}{r}$ right cosets $S_{2r}/\cT$ (including the trivial identity class), each of cardinality $|\cT| = 2(r!)^2$, represented graphically by disjoint configurations of arrows, loops, and free vertices (Theorem~1 of~\cite{WocjanHorodecki05}).
 
-In a landmark follow-up paper, Clarisse and Wocjan~\cite{ClarisseWocjan06} observed that density operators are Hermitian ($\rho^T = \bar{\rho}$), which induces an additional equivalence under left multiplication by the global quantum transpose $\tau = (1,2)(3,4)\cdots(2r-1,2r)$: for every quantum state $\rho$,
+Clarisse and Wocjan~\cite{ClarisseWocjan06} (see also Clarisse's dissertation~\cite[Section~1.3]{Clarisse06}) observed that density operators are Hermitian ($\rho^T = \bar{\rho}$), inducing an additional equivalence under left multiplication by the global quantum transpose $\tau = (1,2)(3,4)\cdots(2r-1,2r)$: for every quantum state $\rho$,
 \[
 \norm{\Lambda_{\tau\sigma}(\rho)} = \norm{\Lambda_\sigma(\rho^T)} = \norm{\Lambda_\sigma(\bar{\rho})} = \norm{\overline{\Lambda_\sigma(\rho)}} = \norm{\Lambda_\sigma(\rho)}.
 \]
@@ -70,34 +71,42 @@ Quotienting the right cosets $S_{2r}/\cT$ by the left action of $\mathcal{Z} = \
 \label{eq:N_of_r}
 N(r) = \frac{1}{4}\!\left[\binom{2r}{r} + 2^r + \binom{r}{r/2}\mathbf{1}_{r\text{ even}}\right] - 1,
 \end{equation}
-where $\mathbf{1}_{r\text{ even}}$ equals $1$ when $r$ is even and $0$ when $r$ is odd (so $N(r)+1$ is OEIS sequence A072377: $3,7,23,71,252,890,3299$ for $r=2,\dots,8$, giving $N(2)=2$, $N(3)=6$, $N(4)=22$, $N(5)=70$, $N(6)=251$, $N(7)=889$, $N(8)=3298$).
+where $\mathbf{1}_{r\text{ even}}$ equals $1$ when $r$ is even and $0$ when $r$ is odd. Thus $N(r)+1$ is OEIS sequence A045723 ($3,7,23,71,252,890,3299$ for $r=2,\dots,8$; note that~\cite{ClarisseWocjan06} cited A072377 in error), giving $N(2)=2$, $N(3)=6$, $N(4)=22$, $N(5)=70$, $N(6)=251$, $N(7)=889$, and $N(8)=3298$.
 
-Clarisse and Wocjan explicitly formulated two notions of independence on $(\C^d)^{\otimes r}$:
+Clarisse and Wocjan discussed two distinct notions of independence on $(\C^d)^{\otimes r}$:
 \begin{enumerate}[label=(\alph*),nosep]
-\item \emph{Norm-distinction independence} (Definition~1 of~\cite{ClarisseWocjan06}): two criteria $\sigma,\mu$ are independent if there exists a state $\rho$ with $\norm{\Lambda_\sigma(\rho)} \neq \norm{\Lambda_\mu(\rho)}$.
-\item \emph{Operational (true) independence} (Abstract, Section~1, and Section~4 of~\cite{ClarisseWocjan06}): no criterion is strictly stronger than any other; that is, for every ordered pair $(C_1,C_2)$ of distinct non-trivial equivalence classes from~\eqref{eq:N_of_r}, there exists a state $\rho$ detected by $C_1$ ($\norm{\Lambda_{C_1}(\rho)} > 1$) and not detected by $C_2$ ($\norm{\Lambda_{C_2}(\rho)} \le 1$).
+\item \emph{Norm-distinction independence} (Definition~1 of~\cite{ClarisseWocjan06}): two criteria $\sigma,\mu$ are independent if there exists a density matrix $\rho$ with $\norm{\Lambda_\sigma(\rho)} \neq \norm{\Lambda_\mu(\rho)}$.
+\item \emph{Ordered-pair operational independence}: for every ordered pair $(C_1,C_2)$ of distinct non-trivial equivalence classes from~\eqref{eq:N_of_r}, there exists a density matrix $\rho$ detected by $C_1$ ($\norm{\Lambda_{C_1}(\rho)} > 1$) and not detected by $C_2$ ($\norm{\Lambda_{C_2}(\rho)} \le 1$).
 \end{enumerate}
-Operational independence strictly implies norm-distinction independence. In Section~4 of~\cite{ClarisseWocjan06}, Clarisse and Wocjan proved operational independence analytically for $r=2$ ($d \ge 3$) and $r=3$ ($d \ge 3$), verified $r=4$ using partial analytic constructions combined with random numerical searches over four qubits for intra-realignment separations, checked norm-distinction numerically on a random state up to $r=8$, and conjectured that all $N(r)$ non-trivial criteria from Theorem~3 are truly independent for every $r \ge 2$.
+Note that the informal phrasing in~\cite{ClarisseWocjan06} ("no criterion is strictly stronger than any other") forbids strict containment of detection sets but does not by itself exclude equal detection sets; the ordered-pair formulation (b) excludes both strict containment and equality of detection sets, and strictly implies Definition-1 norm distinction (a). In Section~4 of~\cite{ClarisseWocjan06}, Clarisse and Wocjan proved operational independence analytically for $r=2$ ($d \ge 3$) and $r=3$ ($d \ge 3$), combined partial analytic arguments with random numerical searches over four qubits for $r=4$, verified norm distinction numerically on a random state up to $r=8$ (Section~5 of~\cite{ClarisseWocjan06}), and conjectured that all $N(r)$ non-trivial criteria are truly independent for every $r \ge 2$. Regarding related formalization work, an independent online blueprint (\texttt{trureturing}, \texttt{ClarisseWocjanClassification}~\cite{TrureturingCW}) addresses the weaker Definition-1 norm-distinction classification across all $r \ge 2$ and $d \ge 2$ using single-party mixed states and Bell pairs while explicitly leaving the stronger operational detection-set incomparability problem open.
 
-\subsection{Main results}
+\subsection{General role matricizations and main results}
 
-This paper settles the Clarisse-Wocjan conjecture completely and unconditionally in every party number $r \ge 2$ and determines the exact local-dimension threshold $d_{\min}^{\mathrm{op}}(r)$ at which full operational independence holds.
+To formulate our results cleanly across both equal and unequal local dimensions, we define general role matricizations directly. Fix $r \ge 2$, local Hilbert spaces $\C^{d_1},\dots,\C^{d_r}$ ($d_p \ge 2$), and any role assignment $\omega : [r] \to \{F,L,H,T\}$, where $[r] = \{1,\dots,r\}$. Write an operator $X$ on $\bigotimes_{p=1}^r \C^{d_p}$ in the computational basis as
+\[
+X = \sum_{i_1,j_1,\dots,i_r,j_r} X_{i_1 j_1, \dots, i_r j_r} \ket{i_1 \cdots i_r}\bra{j_1 \cdots j_r},
+\]
+and define the (possibly rectangular) matrix $\Lambda_\omega(X)$ of size
+\[
+\Bigl(\prod_{p \in F \cup L} d_p \prod_{p \in H} d_p^2\Bigr) \times \Bigl(\prod_{p \in F \cup L} d_p \prod_{p \in T} d_p^2\Bigr)
+\]
+by placing, for each party $p \in [r]$ in increasing party order, the index $i_p$ in the row multi-index and $j_p$ in the column multi-index if $\omega(p)=F$, $(j_p, i_p)$ into (row, column) if $\omega(p)=L$, both $(i_p, j_p)$ into the row multi-index if $\omega(p)=H$, and both $(i_p, j_p)$ into the column multi-index if $\omega(p)=T$. Here $(F,L,H,T)$ denotes the ordered four-part partition of $[r]$ induced by $\omega$ (where any of the parts $F,L,H,T$ may be empty). For any matrix $M$, $\norm{M} = \Tr\bigl((M^\dagger M)^{1/2}\bigr)$ denotes the trace norm (sum of singular values) and $\opnorm{M}$ denotes the spectral (operator) norm (largest singular value).
 
 \begin{theorem}[Algebraic $\Z_2 \times \Z_2$ classification, Burnside count, and factorization laws]
 \label{thm:classification}
-Let $r \ge 2$, and let $\Omega_r$ denote the set of ordered four-part partitions $(F,L,H,T)$ of $[r] = \{1,\dots,r\}$ satisfying $|H| = |T|$. Equip $\Omega_r$ with the action of the Klein four-group $V_4 = \Z_2 \times \Z_2 = \{\id, g_{FL}, g_{HT}, g_{FL}g_{HT}\}$ generated by the commuting involutions
+Let $r \ge 2$, and let $\Omega_r$ denote the set of ordered four-part partitions $(F,L,H,T)$ of $[r]$ (allowing empty parts) satisfying the balance condition $|H| = |T|$. Equip $\Omega_r$ with the action of the Klein four-group $V_4 = \Z_2 \times \Z_2 = \{\id, g_{FL}, g_{HT}, g_{FL}g_{HT}\}$ generated by the commuting involutions
 \[
 g_{FL}(F,L,H,T) = (L,F,H,T), \qquad g_{HT}(F,L,H,T) = (F,L,T,H).
 \]
 Then:
 \begin{enumerate}[label=(\alph*),nosep]
-\item \textbf{Exact bijection and Burnside count.} The map sending $(F,L,H,T) \in \Omega_r$ to the row-index set $R = \{2p-1 : p \in F\} \cup \{2p : p \in L\} \cup \{2p-1,2p : p \in H\} \subseteq [2r]$ induces a bijection between the non-trivial orbits $\mathcal{C}_r := (\Omega_r / V_4) \setminus \{[([r],\emptyset,\emptyset,\emptyset)]\}$ and the non-trivial Clarisse-Wocjan equivalence classes of Theorem~3 in~\cite{ClarisseWocjan06}. All four representatives of an orbit induce identical trace norms on every Hermitian operator, and Burnside's lemma yields $|\mathcal{C}_r| = N(r)$ as in~\eqref{eq:N_of_r}.
-\item \textbf{Rectangular tensor-product multiplicativity.} For any partition $S \sqcup S^c = [r]$, any local dimensions $d_1,\dots,d_r \ge 2$, any product state $\rho_S \otimes \rho_{S^c}$, and any role map $\omega : [r] \to \{F,L,H,T\}$ (with $\Lambda_{\omega|_S}$ allowed to produce rectangular matrices),
+\item \textbf{Exact bijection and Burnside count.} For equal local dimensions $d_1 = \dots = d_r = d$, the map sending $(F,L,H,T) \in \Omega_r$ to the row-index subset $R = \{2p-1 : p \in F\} \cup \{2p : p \in L\} \cup \{2p-1,2p : p \in H\} \subseteq [2r]$ induces a bijection between the non-trivial orbits $\mathcal{C}_r := (\Omega_r / V_4) \setminus \{[([r],\emptyset,\emptyset,\emptyset)]\}$ and the non-trivial Clarisse-Wocjan equivalence classes of Theorem~3 in~\cite{ClarisseWocjan06}. Every $V_4$-orbit has size $2$ when $H=T=\emptyset$ or $F=L=\emptyset$, and size $4$ otherwise; all representatives in a $V_4$-orbit induce identical trace norms on every Hermitian operator, and Burnside's lemma yields $|\mathcal{C}_r| = N(r)$ as in~\eqref{eq:N_of_r}.
+\item \textbf{Rectangular tensor-product multiplicativity.} For any partition $S \sqcup S^c = [r]$, any local dimensions $d_1,\dots,d_r \ge 2$, any product state $\rho_S \otimes \rho_{S^c}$, and any role map $\omega : [r] \to \{F,L,H,T\}$ (with $\Lambda_{\omega|_S}$ and $\Lambda_{\omega|_{S^c}}$ allowed to be rectangular),
 \[
 \norm{\Lambda_\omega(\rho_S \otimes \rho_{S^c})} = \norm{\Lambda_{\omega|_S}(\rho_S)} \cdot \norm{\Lambda_{\omega|_{S^c}}(\rho_{S^c})}.
 \]
 In particular, padding $\rho_S$ on $S^c$ with pure product ancillas $\bigotimes_{p \in S^c} \ket{0}\bra{0}_p$ preserves $\norm{\Lambda_\omega}$ identically: $\norm{\Lambda_\omega(\rho_S \otimes \ket{0}\bra{0}^{\otimes |S^c|})} = \norm{\Lambda_{\omega|_S}(\rho_S)}$.
-\item \textbf{Pure-state Schmidt-sum formula.} For every pure state $\ket{\psi} \in \bigotimes_{p=1}^r \C^{d_p}$ and every $\omega = (F,L,H,T) \in \Omega_r$,
+\item \textbf{Pure-state Schmidt-sum formula.} For every pure state $\ket{\psi} \in \bigotimes_{p=1}^r \C^{d_p}$ and every role map $\omega : [r] \to \{F,L,H,T\}$ (balanced or unbalanced),
 \[
 \norm{\Lambda_\omega(\ket{\psi}\bra{\psi})} = S_{F \cup H \mid L \cup T}(\ket{\psi}) \cdot S_{L \cup H \mid F \cup T}(\ket{\psi}),
 \]
@@ -107,46 +116,53 @@ where $S_{X \mid X^c}(\ket{\psi})$ denotes the sum of the Schmidt coefficients o
 
 \begin{theorem}[Unconditional resolution of the Clarisse-Wocjan conjecture for all $r \ge 2$ and $d \ge 3$]
 \label{thm:main_d3}
-For every $r \ge 2$, every equal local dimension $d \ge 3$ (and more generally arbitrary local dimensions $d_1,\dots,d_r \ge 3$), and every ordered pair $(C_1,C_2)$ of distinct non-trivial equivalence classes in $\mathcal{C}_r$, there exists an explicit $r$-partite quantum state $\rho$ on $\bigotimes_{p=1}^r \C^{d_p}$ such that
+For every $r \ge 2$, every equal local dimension $d \ge 3$, and every ordered pair $(C_1,C_2)$ of distinct non-trivial equivalence classes in $\mathcal{C}_r$, there exists an explicit $r$-partite density matrix $\rho$ on $(\C^d)^{\otimes r}$ such that
 \[
 \norm{\Lambda_{C_1}(\rho)} > 1 \qquad \text{and} \qquad \norm{\Lambda_{C_2}(\rho)} \le 1.
 \]
-Moreover, $\rho$ is supported on at most four active subsystems, constructed by placing one of four fixed exact-rational building blocks ($\rho_c$, $\rhopt$, $\rhobell$, or $\omega_4$) on two or four selected parties and $\ket{0}\bra{0}$ on all remaining parties. Consequently, all $N(r)$ non-trivial criteria in Theorem~3 of~\cite{ClarisseWocjan06} are operationally independent (and hence independent in the sense of Definition~1 of~\cite{ClarisseWocjan06}) for every $r \ge 2$ and $d \ge 3$.
+The same separation extends to unequal local dimensions $\bigotimes_{p=1}^r \C^{d_p}$ ($d_1,\dots,d_r \ge 3$) under the rectangular matricizations $\Lambda_\omega$. Moreover, four active subsystems suffice: $\rho$ is constructed by placing one of four fixed exact-rational building blocks ($\rho_c$, $\rhopt$, $\rhobell$, or $\omega_4$) on two or four selected parties and $\ket{0}\bra{0}$ on all remaining parties. Consequently, all $N(r)$ non-trivial criteria in Theorem~3 of~\cite{ClarisseWocjan06} are operationally independent (and hence independent under Definition~1 of~\cite{ClarisseWocjan06}) for every $r \ge 2$ and $d \ge 3$.
 \end{theorem}
 
 \begin{theorem}[Sharp local-dimension dichotomy: $d_{\min}^{\mathrm{op}}(2)=3$ and $d_{\min}^{\mathrm{op}}(r)=2$ for all $r \ge 3$]
 \label{thm:dichotomy}
-Let $d_{\min}^{\mathrm{op}}(r)$ denote the smallest integer $d \ge 2$ such that all $N(r)$ non-trivial criteria in $\mathcal{C}_r$ are operationally independent on $(\C^d)^{\otimes r}$. Then:
+Let $d_{\min}^{\mathrm{op}}(r)$ denote the smallest integer $d \ge 2$ such that all $N(r)$ non-trivial criteria in $\mathcal{C}_r$ are operationally independent (in the ordered-pair sense) over density matrices on $(\C^d)^{\otimes r}$. Then:
 \begin{enumerate}[label=(\alph*),nosep]
 \item For $r = 2$, operational independence fails at $d = 2$ because every two-qubit PPT state is separable~\cite{HHH96} and hence satisfies $\norm{R_{12}(\rho)} \le 1$, so the partial transpose strictly dominates realignment on $\C^2 \otimes \C^2$ (while Definition-1 norm distinction still holds via $\rhopt$, which satisfies $\norm{(\rhopt)^{T_2}} = (2+\sqrt{5})/4 > 1 > (1+2\sqrt{2})/4 = \norm{R_{12}(\rhopt)}$). Combined with Theorem~\ref{thm:main_d3}, this yields $d_{\min}^{\mathrm{op}}(2) = 3$.
-\item For every $r \ge 3$ and every ordered pair $(C_1,C_2)$ of distinct non-trivial criteria in $\mathcal{C}_r$, there exists an explicit $r$-qubit state $\rho$ on $(\C^2)^{\otimes r}$, supported on at most four active qubits and built from six fixed exact-rational qubit building blocks ($\rhopt$, $\rhobell$, $\omega_4$, the Werner state $\rho_W(1/2)$, the four-qubit embedding $\rho_c \hookrightarrow \C^4 \otimes \C^4$, and the locally filtered three-qubit Shifts UPB state $\rhosh$) padded with $\ket{0}\bra{0}$ on inactive qubits, such that $\norm{\Lambda_{C_1}(\rho)} > 1$ and $\norm{\Lambda_{C_2}(\rho)} \le 1$. Hence $d_{\min}^{\mathrm{op}}(r) = 2$ for every $r \ge 3$.
+\item For every $r \ge 3$ and every ordered pair $(C_1,C_2)$ of distinct non-trivial criteria in $\mathcal{C}_r$, there exists an explicit $r$-qubit density matrix $\rho$ on $(\C^2)^{\otimes r}$, supported on at most four active qubits and built from six fixed exact-rational qubit building blocks ($\rhopt$, $\rhobell$, $\omega_4$, the two-qubit isotropic state $\rho_W(1/2)$, the four-qubit embedding $\rho_c \hookrightarrow \C^4 \otimes \C^4$, and the locally filtered three-qubit Shifts UPB state $\rhosh$) padded with $\ket{0}\bra{0}$ on inactive qubits, such that $\norm{\Lambda_{C_1}(\rho)} > 1$ and $\norm{\Lambda_{C_2}(\rho)} \le 1$. Hence $d_{\min}^{\mathrm{op}}(r) = 2$ for every $r \ge 3$.
 \end{enumerate}
 \end{theorem}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig1_counts_and_dichotomy.pdf}
-\caption{(a) Exact Burnside count $N(r)$ of non-trivial permutation separability criteria for $r = 2,\dots,8$ compared with the leading Stirling asymptotic $4^r/(4\sqrt{\pi r})$. (b) Sharp $(r,d)$ phase diagram for operational independence: failure occurs solely at $(r,d)=(2,2)$ by Peres-Horodecki, whereas full operational independence holds at every $d \ge 3$ for $r \ge 2$ (Theorem~\ref{thm:main_d3}) and already on pure qubits $d = 2$ for every $r \ge 3$ (Theorem~\ref{thm:dichotomy}).}
+\caption{(a) Exact Burnside count $N(r)$ of non-trivial permutation separability criteria for $r = 2,\dots,8$ compared with the leading Stirling asymptotic $4^r/(4\sqrt{\pi r})$. (b) Sharp $(r,d)$ phase diagram for operational independence over density matrices on $(\C^d)^{\otimes r}$: failure occurs solely at $(r,d)=(2,2)$ by Peres-Horodecki, whereas full operational independence holds at every $d \ge 3$ for $r \ge 2$ (Theorem~\ref{thm:main_d3}) and on qubit-only systems $d = 2$ for every $r \ge 3$ (Theorem~\ref{thm:dichotomy}).}
 \label{fig:counts_dichotomy}
 \end{figure}
 
-Figure~\ref{fig:counts_dichotomy} summarizes both the growth of $N(r)$ and the sharp $(r,d)$ operational-independence phase diagram. Notably, the jump from $d_{\min}^{\mathrm{op}}(2)=3$ to $d_{\min}^{\mathrm{op}}(r)=2$ for $r \ge 3$ reflects an intrinsic multipartite phenomenon: while two qubits admit no PPT bound entanglement, three qubits already support the Shifts unextendible product basis (UPB) bound entangled state~\cite{Bennett99}. Although the unweighted Shifts UPB state has $\norm{\Lambda_{HTF}(\rho_{\mathrm{Shifts}})} = 1$ (on the boundary), a simple integer diagonal local filter $F = \diag(2,5) \otimes \diag(2,1) \otimes \diag(2,3)$ preserves exact PPT across every bipartition while pushing the unique orbit $\{HTF, HTL, THF, THL\}$ strictly above $1$ ($\norm{\Lambda_{HTF}(\rhosh)} \approx 1.016738$) and keeping all $52$ other non-PT configurations strictly below $1$ (maximum $\approx 0.983593$).
+Figure~\ref{fig:counts_dichotomy} summarizes both the growth of $N(r)$ and the sharp $(r,d)$ operational-independence phase diagram. The drop from $d_{\min}^{\mathrm{op}}(2)=3$ to $d_{\min}^{\mathrm{op}}(r)=2$ for $r \ge 3$ reflects an intrinsic multipartite mechanism: while two qubits admit no PPT bound entanglement, three qubits support the Shifts unextendible product basis (UPB) bound entangled state $\rho_{\mathrm{Shifts}}$~\cite{Bennett99}. Because $\rho_{\mathrm{Shifts}}$ is cyclically symmetric across the three qubits, all three single-realignment criteria detect it simultaneously with identical trace norm $\approx 1.086490824$ (matching the value $1.08649$ reported in~\cite{HHH06}), so the unweighted state does not separate one realignment criterion from the other two. Applying the asymmetric real diagonal local filter $F = \diag(2,5) \otimes \diag(2,1) \otimes \diag(2,3)$ preserves exact PPT across every bipartition while achieving \emph{selective detection}: it retains $\norm{\Lambda_{HTF}(\rhosh)} \ge 200391/198850 > 1.0077495$ (numerical value $\approx 1.016738162$) on the unique detecting orbit $\{HTF, HTL, THF, THL\}$ and suppresses all $52$ other non-PT configurations strictly below $1$ (numerical maximum $\approx 0.983592804$, uniformly certified $\le 0.9950315$).
 
 \section{Algebraic Classification and Factorization Laws (Proof of Theorem~1)}
 \label{sec:classification}
 
-For an $r$-partite operator $\rho$ acting on $\cH = \bigotimes_{p=1}^r \C^{d_p}$, expand $\rho$ in the computational basis as
-\[
-\rho = \sum_{i_1,j_1,\dots,i_r,j_r} \rho_{i_1 j_1, i_2 j_2, \dots, i_r j_r} \ket{i_1 i_2 \cdots i_r}\bra{j_1 j_2 \cdots j_r},
-\]
-associating to each party $p \in [r]$ the odd index $2p-1$ (ket index $i_p$) and even index $2p$ (bra index $j_p$). For a permutation $\sigma \in S_{2r}$, the permuted operator $\Lambda_\sigma(\rho)$ is defined in~\cite{WocjanHorodecki05,ClarisseWocjan06} by
-\[
-[\Lambda_\sigma(\rho)]_{k_1 k_2, \dots, k_{2r-1} k_{2r}} = \rho_{k_{\sigma(1)} k_{\sigma(2)}, \dots, k_{\sigma(2r-1)} k_{\sigma(2r)}}.
-\]
-Here the odd positions $(k_1, k_3, \dots, k_{2r-1})$ index the rows of $\Lambda_\sigma(\rho)$ and the even positions $(k_2, k_4, \dots, k_{2r})$ index its columns. Equivalently, let $R_\sigma = \{\sigma(1), \sigma(3), \dots, \sigma(2r-1)\}$ and $C_\sigma = \{\sigma(2), \sigma(4), \dots, \sigma(2r)\}$ be the subsets of $[2r]$ sent to row and column positions, respectively.
+For an $r$-partite operator $\rho$ acting on $(\C^d)^{\otimes r}$, associate to each party $p \in [r]$ the odd index $2p-1$ (ket index $i_p$) and even index $2p$ (bra index $j_p$). Following~\cite{WocjanHorodecki05,ClarisseWocjan06}, a permutation $\sigma \in S_{2r}$ acts on matrix entries by
+\begin{equation}
+\label{eq:cw_entry_rule}
+[\Lambda_\sigma(\rho)]_{k_1 k_2, \dots, k_{2r-1} k_{2r}} = \rho_{k_{\sigma(1)} k_{\sigma(2)}, \dots, k_{\sigma(2r-1)} k_{\sigma(2r)}},
+\end{equation}
+where the odd output positions $O = \{1,3,\dots,2r-1\}$ index the rows of $\Lambda_\sigma(\rho)$ and the even output positions $O^c = \{2,4,\dots,2r\}$ index its columns. Permutation products in~\cite{WocjanHorodecki05,ClarisseWocjan06} are evaluated from left to right: $(\sigma \mu)(j) = \mu(\sigma(j))$. In~\eqref{eq:cw_entry_rule}, original input slot $j \in [2r]$ carries the output coordinate $k_{\sigma(j)}$, which is a row coordinate if and only if $\sigma(j) \in O$. Accordingly, the original input slots routed to rows and columns are the preimages
+\begin{equation}
+\label{eq:R_sigma_preimage}
+R_\sigma := \sigma^{-1}(O) = \{j \in [2r] : \sigma(j) \in O\}, \qquad
+C_\sigma := \sigma^{-1}(O^c) = [2r] \setminus R_\sigma.
+\end{equation}
+For example, at $r=2$ the $3$-cycle $\sigma = (1\,2\,3)$ gives $[\Lambda_\sigma(\rho)]_{k_1 k_2, k_3 k_4} = \rho_{k_2 k_3, k_1 k_4}$, whose input row slots are $R_\sigma = \sigma^{-1}(\{1,3\}) = \{2,3\}$ (role $LF$, partial transpose on party $1$).
 
 \begin{proof}[Proof of Theorem~\ref{thm:classification}]
-\textbf{Part (a).} By Theorem~1 of~\cite{WocjanHorodecki05} (recalled as Theorem~1 of~\cite{ClarisseWocjan06}), the group of norm-preserving permutations is $\cT = \langle (2k,2l), (2k-1,2l-1), \tau \rangle$, where $(2k-1,2l-1)$ permutes row positions, $(2k,2l)$ permutes column positions, and $\tau = (1,2)(3,4)\cdots(2r-1,2r)$ swaps all row and column positions (matrix transposition). Hence right multiplication of $\sigma$ by elements of $\cT$ preserves the unordered balanced bipartition $\{R_\sigma, C_\sigma\}$ of $[2r]$ (where $|R_\sigma| = |C_\sigma| = r$), and conversely two permutations with the same unordered balanced bipartition lie in the same right coset of $\cT$. This yields a bijection between $S_{2r}/\cT$ and unordered balanced bipartitions $\{R,C\}$ of $[2r]$ (of cardinality $\frac{1}{2}\binom{2r}{r}$).
+\textbf{Part (a).} By Lemmas~1 and~2 of~\cite{WocjanHorodecki05} (summarized as Theorem~1 of~\cite{ClarisseWocjan06}), the group of norm-preserving permutations is $\cT = \langle (2k,2l), (2k-1,2l-1), \tau \rangle$ of order $|\cT| = 2(r!)^2$, where $(2k-1,2l-1)$ permutes $O$, $(2k,2l)$ permutes $O^c$, and $\tau = (1,2)(3,4)\cdots(2r-1,2r)$ swaps $O \leftrightarrow O^c$. Under left-to-right composition, right multiplication by $t \in \cT$ gives
+\[
+R_{\sigma t} = (\sigma t)^{-1}(O) = \sigma^{-1}\bigl(t^{-1}(O)\bigr) \in \{R_\sigma, C_\sigma\},
+\]
+so every right coset $\sigma \cT$ (of cardinality $2(r!)^2$) has a constant unordered balanced bipartition $\{R_\sigma, C_\sigma\}$ of $[2r]$ with $|R_\sigma| = |C_\sigma| = r$. Conversely, if $\{R_\sigma, C_\sigma\} = \{R_\mu, C_\mu\}$, then $t := \sigma^{-1}\mu$ either preserves or swaps $O$ and $O^c$, hence $t \in \cT$ and $\mu \in \sigma \cT$. This yields a bijection between the $\frac{1}{2}\binom{2r}{r}$ right cosets $S_{2r}/\cT$ and the unordered balanced bipartitions $\{R,C\}$ of $[2r]$.
 
 Given any \emph{ordered} balanced bipartition $(R,C)$ of $[2r]$ with $|R|=|C|=r$, classify each party $p \in [r]$ according to the placement of its index pair $\{2p-1, 2p\}$:
 \begin{align*}
@@ -155,35 +171,31 @@ p \in L &\iff 2p \in R,\ 2p-1 \in C,\\
 p \in H &\iff \{2p-1, 2p\} \subseteq R, &
 p \in T &\iff \{2p-1, 2p\} \subseteq C.
 \end{align*}
-Since $|R| = |F| + |L| + 2|H|$ and $|C| = |F| + |L| + 2|T|$, the balance condition $|R|=|C|=r$ holds if and only if $|H|=|T|$. Conversely, any $(F,L,H,T) \in \Omega_r$ uniquely determines $R = \{2p-1: p \in F\} \cup \{2p: p \in L\} \cup \{2p-1,2p: p \in H\}$ and $C = [2r]\setminus R$ with $|R|=|C|=r$. Thus $\Omega_r$ is in bijection with ordered balanced bipartitions of $[2r]$, so $|\Omega_r| = \binom{2r}{r}$.
+Since $|R| - |C| = 2(|H| - |T|)$, the balance condition $|R|=|C|=r$ holds if and only if $|H|=|T|$. Conversely, any $(F,L,H,T) \in \Omega_r$ uniquely determines $R = \{2p-1: p \in F\} \cup \{2p: p \in L\} \cup \{2p-1,2p: p \in H\}$ and $C = [2r]\setminus R$ with $|R|=|C|=r$. Thus $\Omega_r$ is in bijection with ordered balanced bipartitions of $[2r]$, so $|\Omega_r| = \binom{2r}{r}$.
 
 Under this bijection, the two quotient operations of Theorem~3 in~\cite{ClarisseWocjan06} act on $\Omega_r$ as follows:
 \begin{enumerate}[nosep]
-\item Swapping $(R,C) \mapsto (C,R)$ (right multiplication by $\tau$, corresponding to passing from ordered to unordered bipartitions, i.e., matrix transposition $\Lambda(\rho) \mapsto \Lambda(\rho)^T$) exchanges $F \leftrightarrow L$ and $H \leftrightarrow T$ simultaneously, which is $g_{FL}g_{HT}$.
-\item Left multiplication by $\tau$ (exchanging $2p-1 \leftrightarrow 2p$ for every $p \in [r]$ prior to forming $(R,C)$, corresponding to $\rho \mapsto \rho^T = \bar{\rho}$ on Hermitian $\rho$) fixes both $H$ and $T$ while exchanging $F \leftrightarrow L$, which is $g_{FL}$.
+\item Passing from ordered to unordered bipartitions by swapping $(R,C) \mapsto (C,R)$ (right multiplication by $\tau$, which transposes $\Lambda_\sigma(\rho)$ up to row/column permutations) exchanges $F \leftrightarrow L$ and $H \leftrightarrow T$ simultaneously, which is $g_{FL}g_{HT}$.
+\item Left multiplication by $\tau$ gives $R_{\tau\sigma} = (\tau\sigma)^{-1}(O) = \tau(\sigma^{-1}(O)) = \tau(R_\sigma)$ (exchanging $2p-1 \leftrightarrow 2p$ for every $p \in [r]$, corresponding to $\rho \mapsto \rho^T = \bar{\rho}$ on Hermitian $\rho$), which fixes both $H$ and $T$ while exchanging $F \leftrightarrow L$, namely $g_{FL}$.
 \end{enumerate}
-Together $g_{FL}g_{HT}$ and $g_{FL}$ generate the Klein four-group $V_4 = \{\id, g_{FL}, g_{HT}, g_{FL}g_{HT}\}$, where $g_{HT} = g_{FL}(g_{FL}g_{HT})$ sends $\Lambda_\omega(\rho) \mapsto \Lambda_\omega(\rho)^\dagger$ on every Hermitian $\rho$. Hence all four representatives in any $V_4$-orbit yield identical singular values and trace norms on every Hermitian operator, and the orbit space $\Omega_r / V_4$ is in exact bijection with the Clarisse-Wocjan equivalence classes of Theorem~3 in~\cite{ClarisseWocjan06}.
+Together $g_{FL}g_{HT}$ and $g_{FL}$ generate the Klein four-group $V_4 = \{\id, g_{FL}, g_{HT}, g_{FL}g_{HT}\}$. On any Hermitian operator $\rho$, $\Lambda_{g_{FL}\omega}(\rho) = P_1 \overline{\Lambda_\omega(\rho)} Q_1$, $\Lambda_{g_{FL}g_{HT}\omega}(\rho) = P_2 \Lambda_\omega(\rho)^T Q_2$, and $\Lambda_{g_{HT}\omega}(\rho) = P_3 \Lambda_\omega(\rho)^\dagger Q_3$ for suitable row and column permutation matrices $P_k, Q_k$ (accounting for the fixed party-by-party coordinate ordering). Hence all representatives in any $V_4$-orbit share identical singular values and trace norms on every Hermitian operator, and $\Omega_r / V_4$ is in exact bijection with the equivalence classes of Theorem~3 in~\cite{ClarisseWocjan06}.
 
 To count $\Omega_r / V_4$ via Burnside's lemma, we compute the fixed-point cardinalities of each element of $V_4$ acting on $\Omega_r$:
 \begin{itemize}[nosep]
 \item $|\Fix(\id)| = |\Omega_r| = \binom{2r}{r}$.
-\item $|\Fix(g_{FL})|$: $(F,L,H,T) = (L,F,H,T)$ holds iff $F = L = \emptyset$ (since $F \cap L = \emptyset$). This requires $|H| = |T| = r/2$, which occurs only for even $r$, giving $\binom{r}{r/2}\mathbf{1}_{r\text{ even}}$ fixed points.
+\item $|\Fix(g_{FL})|$: $(F,L,H,T) = (L,F,H,T)$ holds iff $F = L = \emptyset$ (since $F \cap L = \emptyset$). This requires $|H| = |T| = r/2$, occurring only for even $r$, giving $\binom{r}{r/2}\mathbf{1}_{r\text{ even}}$ fixed points.
 \item $|\Fix(g_{HT})|$: $(F,L,H,T) = (F,L,T,H)$ holds iff $H = T = \emptyset$, leaving an arbitrary ordered bipartition $(F,L)$ of $[r]$, giving $2^r$ fixed points.
 \item $|\Fix(g_{FL}g_{HT})| = 0$, because $F=L=\emptyset$ and $H=T=\emptyset$ cannot both hold for $r \ge 1$.
 \end{itemize}
-By Burnside's lemma, $|\Omega_r/V_4| = \frac{1}{4}\bigl[\binom{2r}{r} + 2^r + \binom{r}{r/2}\mathbf{1}_{r\text{ even}}\bigr]$. Removing the unique trivial orbit $\{([r],\emptyset,\emptyset,\emptyset), (\emptyset,[r],\emptyset,\emptyset)\}$ (which maps $\rho$ to $\rho$ or $\rho^T$ and therefore satisfies $\norm{\Lambda(\rho)} = 1$ on all density matrices) gives $|\mathcal{C}_r| = N(r)$ in~\eqref{eq:N_of_r}.
+Notice also that an orbit has stabilizer $\{\id, g_{HT}\}$ (size $2$) when $H=T=\emptyset$, stabilizer $\{\id, g_{FL}\}$ (size $2$) when $F=L=\emptyset$, and trivial stabilizer (size $4$) otherwise. By Burnside's lemma, $|\Omega_r/V_4| = \frac{1}{4}\bigl[\binom{2r}{r} + 2^r + \binom{r}{r/2}\mathbf{1}_{r\text{ even}}\bigr]$. Removing the unique trivial orbit $\{([r],\emptyset,\emptyset,\emptyset), (\emptyset,[r],\emptyset,\emptyset)\}$ (which maps $\rho$ to $\rho$ or $\rho^T$ and therefore satisfies $\norm{\Lambda(\rho)} = 1$ on all density matrices) gives $|\mathcal{C}_r| = N(r)$ in~\eqref{eq:N_of_r}.
 
-\textbf{Part (b).} For any role assignment $\omega : [r] \to \{F,L,H,T\}$ (not necessarily balanced on $S$ or $S^c$ individually), define $\Lambda_\omega(X)$ as the matrix with row multi-index comprising $\{i_p : p \in F \cup H\} \cup \{j_p : p \in L \cup H\}$ and column multi-index comprising $\{i_p : p \in L \cup T\} \cup \{j_p : p \in F \cup T\}$. On a tensor product $\rho_S \otimes \rho_{S^c}$, the matrix entry factorizes as
-\[
-(\rho_S \otimes \rho_{S^c})_{i_{[r]} j_{[r]}} = (\rho_S)_{i_S j_S} \, (\rho_{S^c})_{i_{S^c} j_{S^c}}.
-\]
-Grouping the row indices of $S$ before those of $S^c$ and likewise for the column indices corresponds to left and right multiplication by permutation matrices $P_R, P_C$, yielding
+\textbf{Part (b).} On a tensor product $\rho_S \otimes \rho_{S^c}$, the matrix entries factorize as $(\rho_S \otimes \rho_{S^c})_{i_{[r]} j_{[r]}} = (\rho_S)_{i_S j_S} (\rho_{S^c})_{i_{S^c} j_{S^c}}$. Grouping the row indices of $S$ before those of $S^c$ and likewise for the column indices corresponds to left and right multiplication by permutation matrices $P_R, P_C$, yielding
 \[
 \Lambda_\omega(\rho_S \otimes \rho_{S^c}) = P_R \bigl(\Lambda_{\omega|_S}(\rho_S) \otimes \Lambda_{\omega|_{S^c}}(\rho_{S^c})\bigr) P_C.
 \]
-Since the trace norm is invariant under permutation matrices and multiplicative under Kronecker products of arbitrary rectangular matrices ($\norm{A \otimes B} = \norm{A}\norm{B}$, as the singular values of $A \otimes B$ are all products $\sigma_\alpha(A)\sigma_\beta(B)$), we obtain $\norm{\Lambda_\omega(\rho_S \otimes \rho_{S^c})} = \norm{\Lambda_{\omega|_S}(\rho_S)}\norm{\Lambda_{\omega|_{S^c}}(\rho_{S^c})}$. For a single-party pure state $\ket{0}\bra{0}$ on $\C^{d_p}$, the four single-party matrices $\Lambda_F(\ket{0}\bra{0}) = \Lambda_L(\ket{0}\bra{0}) = \ket{0}\bra{0} \in \C^{d_p \times d_p}$, $\Lambda_H(\ket{0}\bra{0}) = \ket{00} \in \C^{d_p^2 \times 1}$, and $\Lambda_T(\ket{0}\bra{0}) = \bra{00} \in \C^{1 \times d_p^2}$ all have rank $1$ and trace norm $1$. Applying multiplicativity inductively across $S^c$ yields $\norm{\Lambda_{\omega|_{S^c}}(\ket{0}\bra{0}^{\otimes |S^c|})} = 1$.
+Taking singular-value decompositions of both (possibly rectangular) factors shows that the nonzero singular values of $A \otimes B$ are all pairwise products $\sigma_\alpha(A)\sigma_\beta(B)$ of nonzero singular values of $A$ and $B$, so $\norm{A \otimes B} = \norm{A}\norm{B}$, giving $\norm{\Lambda_\omega(\rho_S \otimes \rho_{S^c})} = \norm{\Lambda_{\omega|_S}(\rho_S)}\norm{\Lambda_{\omega|_{S^c}}(\rho_{S^c})}$. For a single-party pure state $\ket{0}\bra{0}$ on $\C^{d_p}$, all four single-party matrices $\Lambda_F(\ket{0}\bra{0}) = \Lambda_L(\ket{0}\bra{0}) = \ket{0}\bra{0} \in \C^{d_p \times d_p}$, $\Lambda_H(\ket{0}\bra{0}) = \ket{00} \in \C^{d_p^2 \times 1}$, and $\Lambda_T(\ket{0}\bra{0}) = \bra{00} \in \C^{1 \times d_p^2}$ have rank $1$ and trace norm $1$. Applying multiplicativity across $S^c$ yields $\norm{\Lambda_{\omega|_{S^c}}(\ket{0}\bra{0}^{\otimes |S^c|})} = 1$.
 
-\textbf{Part (c).} Write $\ket{\psi} = \sum_{i_1,\dots,i_r} \psi_{i_1\cdots i_r} \ket{i_1\cdots i_r}$, so $(\ket{\psi}\bra{\psi})_{i_{[r]} j_{[r]}} = \psi_{i_{[r]}} \overline{\psi_{j_{[r]}}}$. Under $\omega = (F,L,H,T)$, the ket indices split into row indices $i_{F \cup H}$ and column indices $i_{L \cup T}$, while the bra indices split into row indices $j_{L \cup H}$ and column indices $j_{F \cup T}$. Up to row and column permutation matrices, $\Lambda_\omega(\ket{\psi}\bra{\psi})$ is therefore the Kronecker product $\Psi_{F \cup H \mid L \cup T} \otimes \overline{\Psi_{L \cup H \mid F \cup T}}$, where $\Psi_{X \mid X^c}$ is the matricization of $\ket{\psi}$ across $X \mid X^c$. Since the singular values of $\Psi_{X \mid X^c}$ are the Schmidt coefficients of $\ket{\psi}$ across $X \mid X^c$ and $\norm{\overline{A}} = \norm{A}$, the formula follows immediately.
+\textbf{Part (c).} Write $\ket{\psi} = \sum_{i_1,\dots,i_r} \psi_{i_1\cdots i_r} \ket{i_1\cdots i_r}$, so $(\ket{\psi}\bra{\psi})_{i_{[r]} j_{[r]}} = \psi_{i_{[r]}} \overline{\psi_{j_{[r]}}}$. Under $\omega = (F,L,H,T)$ (balanced or unbalanced), the ket indices split into row indices $i_{F \cup H}$ and column indices $i_{L \cup T}$, while the bra indices split into row indices $j_{L \cup H}$ and column indices $j_{F \cup T}$. Up to row and column permutation matrices, $\Lambda_\omega(\ket{\psi}\bra{\psi})$ is therefore $\Psi_{F \cup H \mid L \cup T} \otimes \overline{\Psi_{L \cup H \mid F \cup T}}$, where $\Psi_{X \mid X^c}$ is the matricization of $\ket{\psi}$ across $X \mid X^c$. Since the nonzero singular values of $\Psi_{X \mid X^c}$ are the nonzero Schmidt coefficients of $\ket{\psi}$ across $X \mid X^c$ and $\norm{\overline{A}} = \norm{A}$, the formula follows.
 \end{proof}
 
 We also record the elementary rectangular two-party norm formulas that govern all two-party building blocks when embedded in an $r$-partite criterion.
@@ -205,11 +217,11 @@ and for the mixed head/tail-free/loop assignments,
 \end{lemma}
 
 \begin{proof}
-The first three identities are standard ($\Lambda_{FF}(\rho)=\rho$, $\Lambda_{FL}(\rho)=\rho^{T_B}$, $\Lambda_{HT}(\rho)=R(\rho)$, with the paired roles obtained by $V_4$ operations). For $(H,H)$, $\Lambda_{HH}(\rho) = \vecop(\rho)$ is a column vector of Euclidean norm $\sqrt{\Tr(\rho^\dagger \rho)} = \sqrt{\Tr(\rho^2)}$. For $(H,F)$, the $d_A^2 d_B \times d_B$ matrix $M = \Lambda_{HF}(\rho)$ has entries $M_{(i_A,j_A,i_B),\, j_B} = \rho_{i_A i_B, j_A j_B}$; using Hermiticity $\overline{\rho_{i_A i_B, j_A j_B}} = \rho_{j_A j_B, i_A i_B}$, we compute
+The first three identities are standard ($\Lambda_{FF}(\rho)=\rho$, $\Lambda_{FL}(\rho)=\rho^{T_B}$, $\Lambda_{HT}(\rho)=R(\rho)$, with the paired roles obtained by $V_4$ symmetries up to row/column permutations). For $(H,H)$, $\Lambda_{HH}(\rho) = \vecop(\rho)$ is a column vector of Euclidean norm $\sqrt{\Tr(\rho^\dagger \rho)} = \sqrt{\Tr(\rho^2)}$. For $(H,F)$, the $d_A^2 d_B \times d_B$ matrix $M = \Lambda_{HF}(\rho)$ has entries $M_{(i_A,j_A,i_B),\, j_B} = \rho_{i_A i_B, j_A j_B}$; using Hermiticity $\overline{\rho_{i_A i_B, j_A j_B}} = \rho_{j_A j_B, i_A i_B}$, we compute
 \[
 (M^\dagger M)_{j_B, j'_B} = \sum_{i_A, j_A, i_B} \rho_{j_A j_B, i_A i_B} \rho_{i_A i_B, j_A j'_B} = \sum_{j_A} (\rho^2)_{j_A j_B, j_A j'_B} = [\Tr_A(\rho^2)]_{j_B, j'_B},
 \]
-so $\norm{M} = \Tr\bigl(\sqrt{M^\dagger M}\bigr) = \Tr\bigl(\sqrt{\Tr_A(\rho^2)}\bigr)$. Replacing $F$ by $L$ transposes the $B$ index, replacing $\Tr_A(\rho^2)$ by $\Tr_A(\rho^2)^T$ with identical eigenvalues, while $(T,F)$ and $(T,L)$ are the adjoints of $(H,F)$ and $(H,L)$. Swapping $A$ and $B$ yields the final line.
+so $\norm{M} = \Tr\bigl(\sqrt{M^\dagger M}\bigr) = \Tr\bigl(\sqrt{\Tr_A(\rho^2)}\bigr)$. Replacing $F$ by $L$ transposes the $B$ index, replacing $\Tr_A(\rho^2)$ by $\Tr_A(\rho^2)^T$ with identical eigenvalues, while $(T,F)$ and $(T,L)$ agree with the adjoints of $(H,F)$ and $(H,L)$ up to row and column permutations. Swapping $A$ and $B$ yields the final line.
 \end{proof}
 
 \section{Universal Building Blocks and Exact Spectral Certificates}
@@ -219,19 +231,19 @@ The proofs of Theorems~\ref{thm:main_d3} and~\ref{thm:dichotomy} rely on six fix
 
 \begin{table}[t]
 \centering
-\caption{The six universal exact-rational building blocks used in Theorems~\ref{thm:main_d3} and~\ref{thm:dichotomy}. Every detecting norm is strictly greater than $1$ and every competing norm in the assigned case is strictly $\le 1$.}
+\caption{The six universal exact-rational building blocks used in Theorems~\ref{thm:main_d3} and~\ref{thm:dichotomy}. Every detecting norm is strictly greater than $1$ and every allowed competing norm in the assigned case is at most $1$.}
 \label{tab:blocks}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}c l l >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\# & State & Space & Detecting norm $> 1$ & Competing role norms $\le 1$ \\
+\# & State & Space & Detecting norm $> 1$ & Allowed competing role norms $\le 1$ \\
 \midrule
 1 & $\rho_c$~\cite{BrussPeres00,ClarisseWocjan06} & $\C^3 \otimes \C^3$ & $R$: $\frac{7}{6} \approx 1.1667$ & $FF,LL,FL,LF$: $1$ (PPT); $HF,FH$: $\frac{\sqrt{3}}{2} \approx 0.8660$; $HH$: $\frac{1}{2}$ \\
 2 & $\rhopt$ (X-state) & $\C^2 \otimes \C^2$ & $PT$: $\frac{2+\sqrt{5}}{4} \approx 1.0590$ & $FF,LL$: $1$; $R$: $\frac{1+2\sqrt{2}}{4} \approx 0.9571$; $HF,FH$: $\frac{\sqrt{5}+\sqrt{21}}{8} \approx 0.8523$; $HH$: $\sqrt{\frac{13}{32}} \approx 0.6374$ \\
 3 & $\rhobell$ & $(\C^2)^{\otimes 4}$ & $R_{ab}\!\otimes\!\id_{ce}$, $R_{ab}\!\otimes\!T_e$: $2$ & $R_{(ac),(be)}$ (role $HTHT$): $1$ \\
 4 & $\omega_4$ & $(\C^2)^{\otimes 4}$ & $R_{ab}\!\otimes\!\id_{ce}$: $\frac{11}{10} = 1.1000$ & $R_{ab}\!\otimes\!T_e$: $\frac{7+2\sqrt{2}}{10} \approx 0.9828$ \\
-5 & $\rho_W(1/2)$ & $\C^2 \otimes \C^2$ & $R$: $\frac{5}{4} = 1.2500$ & $FF,LL$: $1$; $HF,FH$: $\frac{\sqrt{14}}{4} \approx 0.9354$; $HH$: $\frac{\sqrt{7}}{4} \approx 0.6614$ \\
-6 & $\rhosh$ & $(\C^2)^{\otimes 3}$ & $HTF$: $\ge \frac{200391}{198850} \approx 1.0077$ (exact $\approx 1.0167$) & All $8$ PT/id configs: $1$ (exact PPT); all $52$ other configs: $\le 0.9951$ (max exact $\approx 0.9836$) \\
+5 & $\rho_W(1/2)$ (iso.) & $\C^2 \otimes \C^2$ & $R$: $\frac{5}{4} = 1.2500$ & $FF,LL$: $1$; $HF,FH$: $\frac{\sqrt{14}}{4} \approx 0.9354$; $HH$: $\frac{\sqrt{7}}{4} \approx 0.6614$ \\
+6 & $\rhosh$ & $(\C^2)^{\otimes 3}$ & $HTF$: $\ge \frac{200391}{198850} > 1.0077$ (num.\ $\approx 1.0167$) & All $8$ PT/id configs: $1$ (exact PPT); all $52$ other configs: certified $\le 0.9951$ (num.\ max $\approx 0.9836$) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -239,7 +251,7 @@ The proofs of Theorems~\ref{thm:main_d3} and~\ref{thm:dichotomy} rely on six fix
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig2_witness_spectra.pdf}
-\caption{(a) Exact separation margins between the detecting norm $\norm{\Lambda_{C_1}(\rho)} > 1$ and the maximal competing norm $\norm{\Lambda_{C_2}(\rho)} \le 1$ across all six universal building blocks. (b) Exact trace norms across all $20$ $V_4$-orbits (covering all $64$ three-party role assignments) of the locally filtered three-qubit Shifts UPB state $\rhosh$: the unique detecting orbit $\{HTF,HTL,THF,THL\}$ stands cleanly above $1$ (certified by the exact rational primal lower bound $200391/198850 \approx 1.00775$), the $4$ PT/id orbits equal $1$ by exact PPT, and all $15$ remaining non-PT orbits lie strictly below $1$ (maximum $\approx 0.98359$), certified by Cauchy-Schwarz and $11$ exact rational matrix Cauchy-Schwarz duals.}
+\caption{(a) Separation margins between the detecting norm $\norm{\Lambda_{C_1}(\rho)} > 1$ and the true maximal allowed competing norm $\max_{C_2} \norm{\Lambda_{C_2}(\rho)} \le 1$ across all six universal building blocks (equal to $1$ for Blocks~1, 2, 3, 5, 6 and $(7+2\sqrt{2})/10 \approx 0.9828$ for Block~4). (b) Numerical trace norms across all $20$ $V_4$-orbits ($64$ three-party role assignments) of $\rhosh$: the unique detecting orbit $\{HTF,HTL,THF,THL\}$ lies above $1$ (certified $\ge 200391/198850 > 1.0077495$), the $4$ PT/id orbits equal $1$ by exact PPT, and all $15$ remaining non-PT orbits lie strictly below $1$ (numerical maximum $\approx 0.983593$; uniformly certified $\le 0.9950315$ via Cauchy-Schwarz on $4$ orbits and $11$ exact rational matrix Cauchy-Schwarz duals).}
 \label{fig:spectra}
 \end{figure}
 
@@ -249,13 +261,13 @@ Each of the five explicit matrices $\rho_c$, $\rhopt$, $\rhobell$, $\omega_4$, a
 \end{proposition}
 
 \begin{proof}
-We verify each block analytically by exact closed-form algebra (independently checked in exact $\Q$ by \texttt{verify\_zero\_float.py} and for $\rho_c$ in Lean~4):
+We verify each block analytically by exact closed-form algebra:
 
-\emph{Block 1 ($\rho_c \in \frac{1}{12}\Z^{9 \times 9}$).} Direct matrix multiplication shows that both $P = 4\rho_c$ and $P' = 4\rho_c^{T_B}$ are real symmetric idempotents ($P^2 = P$, $(P')^2 = P'$) of trace $4$. Hence $\rho_c$ and $\rho_c^{T_B}$ are positive semidefinite of trace $1$ and rank $4$, so $\norm{\rho_c} = \norm{\rho_c^{T_B}} = 1$ (exact PPT) and $\Tr(\rho_c^2) = 1/4$, giving $\norm{\Lambda_{HH}(\rho_c)} = 1/2 < 1$. The Gram matrix $G = R(\rho_c)^T R(\rho_c)$ satisfies $\Tr(G) = 1/4$, $\Tr(G^2) = 7/432$, and $G^3 - \frac{5}{36} G^2 + \frac{1}{324} G = 0$ (characteristic polynomial $x^3(x - \frac{1}{9})(x - \frac{1}{36})^5$), so the singular values of $R(\rho_c)$ are $\frac{1}{3}$ (multiplicity $1$), $\frac{1}{6}$ (multiplicity $5$), and $0$ (multiplicity $3$), yielding $\norm{R(\rho_c)} = \frac{1}{3} + \frac{5}{6} = \frac{7}{6} > 1$. Finally, $\Tr_A(\rho_c^2) = \Tr_B(\rho_c^2) = \frac{1}{12}I_3$, so by Lemma~\ref{lem:two_party_norms}, $\norm{\Lambda_{HF}(\rho_c)} = \norm{\Lambda_{FH}(\rho_c)} = 3/\sqrt{12} = \frac{\sqrt{3}}{2} < 1$.
+\emph{Block 1 ($\rho_c \in \frac{1}{12}\Z^{9 \times 9}$).} Direct matrix multiplication shows that both $P = 4\rho_c$ and $P' = 4\rho_c^{T_B}$ are real symmetric idempotents ($P^2 = P$, $(P')^2 = P'$; in fact $\rho_c^{T_B} = \rho_c$) of trace $4$. Hence $\rho_c$ and $\rho_c^{T_B}$ are positive semidefinite of trace $1$ and rank $4$, so $\norm{\rho_c} = \norm{\rho_c^{T_B}} = 1$ (exact PPT) and $\Tr(\rho_c^2) = 1/4$, giving $\norm{\Lambda_{HH}(\rho_c)} = 1/2 < 1$. The Gram matrix $G = R(\rho_c)^T R(\rho_c)$ satisfies $\Tr(G) = 1/4$, $\Tr(G^2) = 7/432$, and $G^3 - \frac{5}{36} G^2 + \frac{1}{324} G = 0$ (characteristic polynomial $x^3(x - \frac{1}{9})(x - \frac{1}{36})^5$), so the singular values of $R(\rho_c)$ are $\frac{1}{3}$ (multiplicity $1$), $\frac{1}{6}$ (multiplicity $5$), and $0$ (multiplicity $3$), yielding $\norm{R(\rho_c)} = \frac{1}{3} + \frac{5}{6} = \frac{7}{6} > 1$. Finally, $\Tr_A(\rho_c^2) = \Tr_B(\rho_c^2) = \frac{1}{12}I_3$, so Lemma~\ref{lem:two_party_norms} gives $\norm{\Lambda_{HF}(\rho_c)} = \norm{\Lambda_{FH}(\rho_c)} = 3/\sqrt{12} = \frac{\sqrt{3}}{2} < 1$.
 
 \emph{Block 2 ($\rhopt$ on $\C^2 \otimes \C^2$).} With $\rhopt = \frac{1}{8}\bigl(2\ket{00}\bra{00} + 4\ket{01}\bra{01} + 2\ket{11}\bra{11} + \ket{00}\bra{11} + \ket{11}\bra{00}\bigr)$, the eigenvalues are $\{\frac{1}{2}, \frac{3}{8}, \frac{1}{8}, 0\} \ge 0$ (sum $1$), and $\Tr((\rhopt)^2) = \frac{13}{32}$, so $\norm{\Lambda_{HH}(\rhopt)} = \sqrt{13/32} < 1$. The partial transpose $(\rhopt)^{T_B}$ decomposes into $\diag(\frac{1}{4},\frac{1}{4})$ on $\mathrm{span}\{\ket{00},\ket{11}\}$ and $\frac{1}{8}\begin{psmallmatrix}4 & 1 \\ 1 & 0\end{psmallmatrix}$ on $\mathrm{span}\{\ket{01},\ket{10}\}$, with eigenvalues $\frac{1}{4}, \frac{1}{4}, \frac{2 \pm \sqrt{5}}{8}$, so $\norm{(\rhopt)^{T_B}} = \frac{1}{2} + \frac{2+\sqrt{5}}{8} + \frac{\sqrt{5}-2}{8} = \frac{2+\sqrt{5}}{4} > 1$ (since $5 > 4$). The realigned matrix $R(\rhopt)$ decomposes into $\begin{psmallmatrix}1/4 & 1/2 \\ 0 & 1/4\end{psmallmatrix}$ on $\{00,11\}$ (whose two singular values satisfy $\sigma_1 + \sigma_2 = \sqrt{\|B\|_F^2 + 2|\det B|} = \sqrt{\frac{1}{16}+\frac{1}{4}+\frac{1}{16}+\frac{1}{8}} = \frac{\sqrt{2}}{2}$) and $\diag(\frac{1}{8},\frac{1}{8})$ on $\{01,10\}$, giving $\norm{R(\rhopt)} = \frac{1 + 2\sqrt{2}}{4} < 1$ (since $8 < 9$). Finally, $\Tr_A((\rhopt)^2) = \diag(\frac{5}{64}, \frac{21}{64})$ and $\Tr_B((\rhopt)^2) = \diag(\frac{21}{64}, \frac{5}{64})$, so Lemma~\ref{lem:two_party_norms} yields $\norm{\Lambda_{HF}(\rhopt)} = \norm{\Lambda_{FH}(\rhopt)} = \frac{\sqrt{5}+\sqrt{21}}{8} < 1$ (since $\sqrt{5}+\sqrt{21} < 8 \iff 2\sqrt{105} < 38 \iff 105 < 361$).
 
-\emph{Block 3 ($\rhobell = \ket{\psi}\bra{\psi}$ with $\ket{\psi} = \ket{\Phi_2^+}_{ac} \otimes \ket{\Phi_2^+}_{be}$).} Since $\ket{\Phi_2^+} = (\ket{00}+\ket{11})/\sqrt{2}$ has Schmidt sum $\sqrt{2}$ across its cut, Theorem~\ref{thm:classification}(c) applies immediately. Under $(a,b,c,e) \in \{H\}\times\{T\}\times\{F,L\}\times\{F,L\}$ (corresponding to $R_{ab} \otimes \id_{ce}$ or $R_{ab} \otimes T_e$), exactly one of the two bipartitions $(F\cup H \mid L\cup T)$ and $(L\cup H \mid F\cup T)$ splits $\{a,c\}$ (contributing $\sqrt{2}$) and exactly one splits $\{b,e\}$ (contributing $\sqrt{2}$), giving $\norm{\Lambda_{C_1}(\rhobell)} = \sqrt{2}\cdot\sqrt{2} = 2 > 1$. Under $(a,b,c,e) = (H,T,H,T)$ (or $(T,H,T,H)$), neither bipartition splits $\{a,c\}$ or $\{b,e\}$, giving $\norm{\Lambda_{C_2}(\rhobell)} = 1 \cdot 1 = 1$.
+\emph{Block 3 ($\rhobell = \ket{\psi}\bra{\psi}$ with $\ket{\psi} = \ket{\Phi_2^+}_{ac} \otimes \ket{\Phi_2^+}_{be}$).} Since $\ket{\Phi_2^+} = (\ket{00}+\ket{11})/\sqrt{2}$ has Schmidt sum $\sqrt{2}$ across its cut, Theorem~\ref{thm:classification}(c) applies directly. Under $(a,b,c,e) \in \{H\}\times\{T\}\times\{F,L\}\times\{F,L\}$ (corresponding to $R_{ab} \otimes \id_{ce}$ or $R_{ab} \otimes T_e$), exactly one of the two bipartitions $(F\cup H \mid L\cup T)$ and $(L\cup H \mid F\cup T)$ splits $\{a,c\}$ (contributing $\sqrt{2}$) and exactly one splits $\{b,e\}$ (contributing $\sqrt{2}$), giving $\norm{\Lambda_{C_1}(\rhobell)} = \sqrt{2}\cdot\sqrt{2} = 2 > 1$. Under $(a,b,c,e) = (H,T,H,T)$ (or $(T,H,T,H)$), neither bipartition splits $\{a,c\}$ or $\{b,e\}$, giving $\norm{\Lambda_{C_2}(\rhobell)} = 1 \cdot 1 = 1$.
 
 \emph{Block 4 ($\omega_4$ on $(\C^2)^{\otimes 4}$).} Let $\ket{u_0} = \frac{1}{\sqrt{2}}(\ket{00}+\ket{11})_{ab}\otimes\ket{00}_{ce}$ and $\ket{u_1} = \frac{1}{\sqrt{2}}(\ket{0001}+\ket{1110})_{abce}$, set $\rho_1 = \frac{1}{2}(\ket{u_0}\bra{u_0} + \ket{u_1}\bra{u_1})$, and define
 \[
@@ -271,22 +283,22 @@ Because $\ket{u_0} \perp \ket{u_1}$ and both are supported on $\mathrm{span}\{\k
 \end{align*}
 These terms occupy pairwise orthogonal row and column subspaces, yielding singular values $\frac{3}{10}$ (multiplicity $1$) and $\frac{1}{10}$ (multiplicity $8$), so $\norm{(R_{ab}\otimes\id_{ce})(\omega_4)} = \frac{3}{10} + \frac{8}{10} = \frac{11}{10} > 1$. Applying $T_e$ leaves all diagonal $(c,e)$ projectors invariant and maps $\ket{01}\bra{10}_{ce} \mapsto \ket{00}\bra{11}_{ce}$ and $\ket{10}\bra{01}_{ce} \mapsto \ket{11}\bra{00}_{ce}$. Grouping by the orthogonal $(a,b)$-subspaces $\mathrm{span}\{\ket{00},\ket{11}\}$, $\mathrm{span}\{\ket{01}\}$, and $\mathrm{span}\{\ket{10}\}$ gives:
 \begin{itemize}[nosep]
-\item On $\mathrm{span}\{\ket{00},\ket{11}\}_{ab}$: orthogonal blocks $\frac{1}{10}\ket{00}\bra{00}\otimes\ket{01}\bra{01}$, $\frac{1}{10}\ket{11}\bra{11}\otimes\ket{10}\bra{10}$, $\frac{1}{10}I_2\otimes\ket{00}\bra{00}$, and $\frac{3}{10}\ket{\Phi_2^+}\bra{\Phi_2^+}\otimes\ket{11}\bra{11}$, contributing singular values $\frac{3}{10}$ ($\times 1$) and $\frac{1}{10}$ ($\times 4$).
+\item On $\mathrm{span}\{\ket{00},\ket{11}\}_{ab}$: orthogonal blocks $\frac{1}{10}\ket{00}\bra{00}\otimes\ket{01}\bra{01}$, $\frac{1}{10}\ket{11}\bra{11}\otimes\ket{10}\bra{10}$, $\frac{1}{10}I_2\otimes\ket{00}\bra{00}$, and $\frac{3}{10}\ket{\Phi_2^+}\bra{\Phi_2^+}\otimes\ket{11}\bra{11}$, contributing singular values $\frac{3}{10}$ (multiplicity $1$) and $\frac{1}{10}$ (multiplicity $4$).
 \item On $\ket{01}_{ab}$: $\frac{1}{10}\ket{00}(\bra{00}+\bra{11})_{ce}$, rank $1$, singular value $\frac{\sqrt{2}}{10}$.
 \item On $\ket{10}_{ab}$: $\frac{1}{10}(\ket{00}+\ket{11})\bra{00}_{ce}$, rank $1$, singular value $\frac{\sqrt{2}}{10}$.
 \end{itemize}
 Summing all singular values yields $\norm{(R_{ab}\otimes T_e)(\omega_4)} = \frac{7 + 2\sqrt{2}}{10} < 1$ (since $2\sqrt{2} = \sqrt{8} < 3$).
 
-\emph{Block 5 (Werner state $\rho_W(1/2) = \frac{1}{2}\ket{\Phi_2^+}\bra{\Phi_2^+} + \frac{1}{8}I_4$).} Its eigenvalues are $\frac{5}{8}$ (multiplicity $1$) and $\frac{1}{8}$ (multiplicity $3$), so $\Tr(\rho_W(1/2)^2) = \frac{7}{16}$ and $\norm{\Lambda_{HH}(\rho_W(1/2))} = \frac{\sqrt{7}}{4} < 1$. The realigned matrix $R(\rho_W(1/2)) = \frac{1}{4}(\ket{00}\bra{00}+\ket{11}\bra{11}+\ket{01}\bra{01}+\ket{10}\bra{10}) + \frac{1}{8}(\ket{00}+\ket{11})(\bra{00}+\bra{11})$ has singular values $\frac{1}{2}$ ($\times 1$) and $\frac{1}{4}$ ($\times 3$), giving $\norm{R(\rho_W(1/2))} = \frac{5}{4} > 1$. Finally, $\Tr_A(\rho_W(1/2)^2) = \Tr_B(\rho_W(1/2)^2) = \frac{7}{32}I_2$, so Lemma~\ref{lem:two_party_norms} gives $\norm{\Lambda_{HF}(\rho_W(1/2))} = \norm{\Lambda_{FH}(\rho_W(1/2))} = \frac{\sqrt{14}}{4} < 1$.
+\emph{Block 5 (two-qubit isotropic state $\rho_W(1/2) = \frac{1}{2}\ket{\Phi_2^+}\bra{\Phi_2^+} + \frac{1}{8}I_4$, locally unitarily equivalent to a Werner state).} Its eigenvalues are $\frac{5}{8}$ (multiplicity $1$) and $\frac{1}{8}$ (multiplicity $3$), so $\Tr(\rho_W(1/2)^2) = \frac{7}{16}$ and $\norm{\Lambda_{HH}(\rho_W(1/2))} = \frac{\sqrt{7}}{4} < 1$. The realigned matrix $R(\rho_W(1/2)) = \frac{1}{4}I_4 + \frac{1}{8}(\ket{00}+\ket{11})(\bra{00}+\bra{11})$ has singular values $\frac{1}{2}$ (multiplicity $1$) and $\frac{1}{4}$ (multiplicity $3$), giving $\norm{R(\rho_W(1/2))} = \frac{5}{4} > 1$. Finally, $\Tr_A(\rho_W(1/2)^2) = \Tr_B(\rho_W(1/2)^2) = \frac{7}{32}I_2$, so Lemma~\ref{lem:two_party_norms} gives $\norm{\Lambda_{HF}(\rho_W(1/2))} = \norm{\Lambda_{FH}(\rho_W(1/2))} = \frac{\sqrt{14}}{4} < 1$.
 \end{proof}
 
-To certify Block 6 ($\rhosh$) rigorously in pure exact rational arithmetic without floating-point singular values, we use the following elementary primal-dual certificate lemma.
+To certify Block~6 ($\rhosh$) rigorously in pure exact rational arithmetic without floating-point singular values, we use the following elementary certificate lemma.
 
 \begin{lemma}[Exact rational primal contraction and matrix Cauchy-Schwarz dual]
 \label{lem:primal_dual}
 Let $M \in \R^{m \times n}$ be a real matrix with $m \ge n$.
 \begin{enumerate}[label=(\alph*),nosep]
-\item \textbf{Primal lower bound.} If $W \in \R^{m \times n}$ satisfies $I_n - W^T W \succ 0$, then $\|W\|_\infty < 1$ and $\norm{M} \ge \Tr(W^T M)$.
+\item \textbf{Primal lower bound.} If $W \in \R^{m \times n}$ satisfies $I_n - W^T W \succ 0$, then $\opnorm{W} < 1$ and $\norm{M} \ge \Tr(W^T M)$.
 \item \textbf{Matrix Cauchy-Schwarz upper bound.} For every symmetric positive definite matrix $Y \in \R^{n \times n}$ ($Y \succ 0$),
 \begin{equation}
 \label{eq:matrix_cs}
@@ -297,7 +309,7 @@ In particular, if $Y \in \Q^{n \times n}$ satisfies $Y \succ 0$ and $\Tr(Y)\Tr(Y
 \end{lemma}
 
 \begin{proof}
-For (a), $I_n - W^T W \succ 0$ implies $\|W\|_\infty < 1$, and trace-norm duality gives $\norm{M} = \max_{\|X\|_\infty \le 1} \Tr(X^T M) \ge \Tr(W^T M)$. For (b), write $M = (M Y^{-1/2}) Y^{1/2}$; by the Schatten Cauchy-Schwarz inequality $\norm{AB} \le \|A\|_F \|B\|_F$, we have
+For (a), $I_n - W^T W \succ 0$ implies $\opnorm{W} < 1$, and trace-norm duality gives $\norm{M} = \max_{\opnorm{X} \le 1} \Tr(X^T M) \ge \Tr(W^T M)$. For (b), write $M = (M Y^{-1/2}) Y^{1/2}$; by the Schatten Cauchy-Schwarz inequality $\norm{AB} \le \|A\|_F \|B\|_F$, we have
 \begin{align*}
 \norm{M}
 &= \norm{(M Y^{-1/2}) Y^{1/2}}
@@ -308,9 +320,9 @@ For (a), $I_n - W^T W \succ 0$ implies $\|W\|_\infty < 1$, and trace-norm dualit
 Taking the transpose handles $m < n$ identically.
 \end{proof}
 
-\begin{proposition}[Exact rational certification of Block 6 ($\rhosh$)]
+\begin{proposition}[Exact rational certification of Block~6 ($\rhosh$)]
 \label{prop:block6}
-Let $P_{\mathrm{Shifts}} = \sum_{k=0}^3 \ket{\psi_k}\bra{\psi_k}$ be the projector onto the four-state three-qubit Shifts UPB of Bennett et al.~\cite{Bennett99}, where $\ket{\psi_0} = \ket{000}$, $\ket{\psi_1} = \ket{+,1,-}$, $\ket{\psi_2} = \ket{1,-,+}$ and $\ket{\psi_3} = \ket{-,+,1}$ with $\ket{\pm} = (\ket{0}\pm\ket{1})/\sqrt{2}$, and let $F = \diag(2,5) \otimes \diag(2,1) \otimes \diag(2,3)$. Define
+Let $P_{\mathrm{Shifts}} = \sum_{k=0}^3 \ket{\psi_k}\bra{\psi_k}$ be the projector onto the four-state three-qubit Shifts UPB (locally unitarily equivalent to~\cite[eq.~(6)]{Bennett99}), where $\ket{\psi_0} = \ket{000}$, $\ket{\psi_1} = \ket{+,1,-}$, $\ket{\psi_2} = \ket{1,-,+}$, and $\ket{\psi_3} = \ket{-,+,1}$ with $\ket{\pm} = (\ket{0}\pm\ket{1})/\sqrt{2}$, and let $F = \diag(2,5) \otimes \diag(2,1) \otimes \diag(2,3)$. Define
 \begin{equation}
 \label{eq:rho_shifts_filt}
 \rhosh := \frac{F(I_8 - P_{\mathrm{Shifts}})F}{\Tr\bigl(F(I_8 - P_{\mathrm{Shifts}})F\bigr)} \in \frac{1}{3977}\Z^{8 \times 8}.
@@ -320,14 +332,14 @@ Then:
 \item $\rhosh$ is a valid three-qubit density matrix that is exact PPT across every bipartition, so $\norm{\Lambda_\omega(\rhosh)} = 1$ for all $8$ configurations $\omega \in \{F,L\}^3$.
 \item For the four equivalent configurations $\omega \in \{HTF, HTL, THF, THL\}$, the exact rational contraction $W \in \frac{1}{100}\Z^{8 \times 8}$ in \texttt{verify/certs\_data.py} satisfies $I_8 - W^T W \succ 0$ (via exact rational $LDL^T$) and
 \[
-\norm{\Lambda_\omega(\rhosh)} \ge \Tr(W^T \Lambda_{HTF}(\rhosh)) = \frac{200391}{198850} > 1.
+\norm{\Lambda_\omega(\rhosh)} \ge \Tr(W^T \Lambda_{HTF}(\rhosh)) = \frac{200391}{198850} > 1.0077495 > 1.
 \]
-\item For every one of the remaining $52$ three-party role assignments $\omega \in \{F,L,H,T\}^3 \setminus (\{F,L\}^3 \cup \{HTF,HTL,THF,THL\})$, $\norm{\Lambda_\omega(\rhosh)} < 1$. Specifically, all $14$ configurations with $\min(m,n) \le 2$ (four $V_4$-orbits) satisfy $\norm{\Lambda_\omega(\rhosh)} \le \sqrt{2 \Tr((\rhosh)^2)} = \sqrt{\frac{2 \cdot 159577}{385769}} < 1$, and all $38$ remaining configurations ($11$ $V_4$-orbits) are certified strictly $< 1$ by $11$ explicit rational matrices $Y \succ 0$ via Lemma~\ref{lem:primal_dual}(b).
+\item For every one of the remaining $52$ three-party role assignments $\omega \in \{F,L,H,T\}^3 \setminus (\{F,L\}^3 \cup \{HTF,HTL,THF,THL\})$, $\norm{\Lambda_\omega(\rhosh)} < 1$. Specifically, all $14$ configurations with $\min(m,n) \le 2$ (four $V_4$-orbits) satisfy $\norm{\Lambda_\omega(\rhosh)} \le \sqrt{2 \Tr((\rhosh)^2)} = \sqrt{\frac{319154}{385769}} < 0.9095708 < 1$, and all $38$ remaining configurations ($11$ $V_4$-orbits) are certified strictly below $1$ (uniformly $\le 0.9950315$) by $11$ explicit rational matrices $Y \succ 0$ via Lemma~\ref{lem:primal_dual}(b).
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Since $\rho_{\mathrm{Shifts}} = \frac{1}{4}(I_8 - P_{\mathrm{Shifts}})$ is PSD and PPT across every bipartition~\cite{Bennett99} (verified directly by Descartes' rule of signs on the exact characteristic polynomials of $\rho_{\mathrm{Shifts}}$ and its three partial transposes) and $F = F_1 \otimes F_2 \otimes F_3$ is a real invertible local product operator, $\rhosh \propto F \rho_{\mathrm{Shifts}} F$ preserves both PSD and exact PPT across every bipartition: $(\rhosh)^{T_X} \propto F \rho_{\mathrm{Shifts}}^{T_X} F \succeq 0$ for every $X \subseteq \{1,2,3\}$. Computing $4F(I_8 - P_{\mathrm{Shifts}})F$ in exact integer arithmetic yields a symmetric matrix in $\Z^{8 \times 8}$ of trace $3977$ (and purity $\Tr((\rhosh)^2) = 159577/385769 < 1/2$). Part (b) follows from Lemma~\ref{lem:primal_dual}(a) via the exact rational $LDL^T$ factorization of $I_8 - W^T W$ and exact rational inner product $\Tr(W^T M_{HTF}) = 200391/198850 > 1$. For part (c), the $64$ three-party role assignments partition into $20$ $V_4$-orbits (listed completely in Appendix~\ref{app:certs}, Table~\ref{tab:shifts_orbits}): $1$ detecting orbit ($HTF$, size $4$), $4$ PT/id orbits (total size $8$, all $=1$), $4$ orbits with $\min(m,n) \le 2$ ($HHH$, $HHF$, $HFH$, $FHH$, total size $14$, bounded by Cauchy-Schwarz $\norm{M} \le \sqrt{\min(m,n)}\|M\|_F = \sqrt{\min(m,n)\Tr((\rhosh)^2)} < 1$ since $2\cdot 159577 = 319154 < 385769$), and $11$ orbits with $\min(m,n) \in \{4,8\}$ (total size $38$), each certified by an explicit rational matrix $Y \succ 0$ (verified via exact $LDL^T$ and exact Gauss-Jordan inversion) satisfying $\Tr(Y)\Tr(Y^{-1}M^TM) < 1$ in Lemma~\ref{lem:primal_dual}(b).
+Since $\rho_{\mathrm{Shifts}} = \frac{1}{4}(I_8 - P_{\mathrm{Shifts}})$ is real symmetric, PSD, and invariant under every partial transpose (every local UPB projector is real symmetric), $\rho_{\mathrm{Shifts}}$ is PPT across every bipartition~\cite{Bennett99}. Because $F = F_1 \otimes F_2 \otimes F_3$ is a real invertible diagonal product operator, $\rhosh \propto F \rho_{\mathrm{Shifts}} F$ remains PSD and invariant under every partial transpose, hence exact PPT across every bipartition. Computing $4F(I_8 - P_{\mathrm{Shifts}})F$ in exact integer arithmetic yields the symmetric integer matrix $B = 3977\rhosh \in \Z^{8 \times 8}$ displayed explicitly in Appendix~\ref{app:certs}, with $\Tr(B) = 3977$ and purity $\Tr((\rhosh)^2) = 159577/385769 < 1/2$. Part~(b) follows from Lemma~\ref{lem:primal_dual}(a) via the exact rational $LDL^T$ factorization of $I_8 - W^T W$ and exact rational inner product $\Tr(W^T M_{HTF}) = 200391/198850 > 1$. For part~(c), the $64$ three-party role assignments partition into $20$ $V_4$-orbits (listed completely in Appendix~\ref{app:certs}, Table~\ref{tab:shifts_orbits}): $1$ detecting orbit ($HTF$, size $4$), $4$ PT/id orbits (total size $8$, all equal to $1$), $4$ orbits with $\min(m,n) \le 2$ ($HHH$, $HHF$, $HFH$, $FHH$, total size $14$, bounded by Cauchy-Schwarz $\norm{M} \le \sqrt{\min(m,n)}\|M\|_F = \sqrt{\min(m,n)\Tr((\rhosh)^2)} < 1$ since $2\cdot 159577 = 319154 < 385769$), and $11$ orbits with $\min(m,n) \in \{4,8\}$ (total size $38$), each certified by an explicit rational matrix $Y \succ 0$ (verified via exact $LDL^T$ and exact Gauss-Jordan inversion) satisfying $q = \Tr(Y)\Tr(Y^{-1}M^TM) < 1$ in Lemma~\ref{lem:primal_dual}(b).
 \end{proof}
 
 \section{Proof of Theorem~2: Unconditional Resolution for All \texorpdfstring{$r \ge 2$}{r >= 2} and \texorpdfstring{$d \ge 3$}{d >= 3}}
@@ -337,12 +349,12 @@ Fix $r \ge 2$ and any two distinct non-trivial equivalence classes $C_1, C_2 \in
 
 \begin{lemma}[Universal combinatorial witness exhaustion for Theorem~\ref{thm:main_d3}]
 \label{lem:comb_thm2}
-For every $r \ge 2$ and every pair of inequivalent non-trivial configurations $C_1, C_2 \in \Omega_r$ ($C_1 \not\sim_{V_4} C_2$), at least one of the following four mutually complete structural cases holds:
+For every $r \ge 2$ and every pair of inequivalent non-trivial configurations $C_1, C_2 \in \Omega_r$ ($C_1 \not\sim_{V_4} C_2$), at least one of the following four structural cases holds:
 \begin{enumerate}[label=\textbf{Case \arabic*:},leftmargin=*,nosep]
 \item[\textbf{Case 1a}] ($\rho_c$ on $\{u,v\}$): There exist distinct $u, v \in [r]$ such that $(u,v)$ crosses $(H,T)$ in $C_1$ and does \emph{not} cross $(H,T)$ in $C_2$.
 \item[\textbf{Case 1b1 / 2a}] ($\rhopt$ on $\{u,v\}$): There exist distinct $u, v \in [r]$ such that $(u,v)$ crosses $(F,L)$ in $C_1$ and does \emph{not} cross $(F,L)$ in $C_2$.
-\item[\textbf{Case 1b2}] ($\rhobell$ on $\{a,b,c,e\}$): There exist four distinct parties $a,b,c,e \in [r]$ such that $C_1$ assigns $(H,T)$ (or $(T,H)$) to $(a,b)$ and roles in $\{F,L\}$ to both $c$ and $e$, while $C_2$ assigns $(H,T,H,T)$ (or $(T,H,T,H)$) to $(a,b,c,e)$.
-\item[\textbf{Case 2b}] ($\omega_4$ on $\{a,b,c,e\}$): There exist four distinct parties $a,b,c,e \in [r]$ such that $C_1$ assigns $(H,T)$ (or $(T,H)$) to $(a,b)$ and the same role ($FF$ or $LL$) to $(c,e)$, while $C_2$ assigns $(H,T)$ (or $(T,H)$) to $(a,b)$ and opposite roles ($FL$ or $LF$) to $(c,e)$.
+\item[\textbf{Case 1b2}] ($\rhobell$ on $\{a,b,c,e\}$): There exist four distinct parties $a,b,c,e \in [r]$ such that $C_1$ assigns $(H,T)$ or $(T,H)$ to $(a,b)$ and roles in $\{F,L\}$ to both $c$ and $e$, while $C_2$ assigns $(H,T,H,T)$ or $(T,H,T,H)$ to $(a,b,c,e)$.
+\item[\textbf{Case 2b}] ($\omega_4$ on $\{a,b,c,e\}$): There exist four distinct parties $a,b,c,e \in [r]$ such that $C_1$ assigns $(H,T)$ or $(T,H)$ to $(a,b)$ and the same role ($FF$ or $LL$) to $(c,e)$, while $C_2$ assigns $(H,T)$ or $(T,H)$ to $(a,b)$ and opposite roles ($FL$ or $LF$) to $(c,e)$.
 \end{enumerate}
 \end{lemma}
 
@@ -365,24 +377,24 @@ Replacing $C_2$ by $g_{HT}(C_2)$ if necessary, we have $H_1 = H_2$ and $T_1 = T_
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main_d3}]
-Given distinct $C_1, C_2 \in \mathcal{C}_r$ and arbitrary local dimensions $d_1,\dots,d_r \ge 3$, apply Lemma~\ref{lem:comb_thm2} and embed the corresponding building block on the active subsystem(s) $S_{\mathrm{act}}$ (by embedding $\C^2 \hookrightarrow \C^3 \hookrightarrow \C^{d_p}$ via the first basis vectors) while placing $\ket{0}\bra{0}$ on every inactive party $p \notin S_{\mathrm{act}}$. By Theorem~\ref{thm:classification}(b), $\norm{\Lambda_{C_i}(\rho)} = \norm{\Lambda_{C_i|_{S_{\mathrm{act}}}}(\rho_{\mathrm{block}})}$ for $i = 1, 2$. We check each case using Proposition~\ref{prop:blocks15} and Table~\ref{tab:blocks}:
+Given distinct $C_1, C_2 \in \mathcal{C}_r$ and arbitrary local dimensions $d_1,\dots,d_r \ge 3$, apply Lemma~\ref{lem:comb_thm2} and embed the corresponding building block on the active subsystem(s) $S_{\mathrm{act}}$ (by embedding $\C^2 \hookrightarrow \C^3 \hookrightarrow \C^{d_p}$ via the first computational basis vectors) while placing $\ket{0}\bra{0}$ on every inactive party $p \notin S_{\mathrm{act}}$. By Theorem~\ref{thm:classification}(b), $\norm{\Lambda_{C_i}(\rho)} = \norm{\Lambda_{C_i|_{S_{\mathrm{act}}}}(\rho_{\mathrm{block}})}$ for $i = 1, 2$. We check each case using Proposition~\ref{prop:blocks15} and Table~\ref{tab:blocks}:
 \begin{itemize}[nosep]
-\item \textbf{Case 1a:} Place $\rho_c$ on $\{u,v\}$. Then $C_1|_{\{u,v\}} \in \{HT, TH\}$ gives $\norm{\Lambda_{C_1}(\rho)} = \frac{7}{6} > 1$, whereas $C_2|_{\{u,v\}} \notin \{HT, TH\}$ lies in $\{F,L,H,T\}^2 \setminus \{HT,TH\}$, where every norm of $\rho_c$ is in $\{1, \frac{\sqrt{3}}{2}, \frac{1}{2}\} \le 1$.
-\item \textbf{Case 1b1 / 2a:} Place $\rhopt$ on $\{u,v\}$. Then $C_1|_{\{u,v\}} \in \{FL, LF\}$ gives $\norm{\Lambda_{C_1}(\rho)} = \frac{2+\sqrt{5}}{4} > 1$, whereas $C_2|_{\{u,v\}} \notin \{FL, LF\}$ yields a norm in $\{1, \frac{1+2\sqrt{2}}{4}, \frac{\sqrt{5}+\sqrt{21}}{8}, \sqrt{\frac{13}{32}}\} \le 1$.
+\item \textbf{Case 1a:} Place $\rho_c$ on $\{u,v\}$. Then $C_1|_{\{u,v\}} \in \{HT, TH\}$ gives $\norm{\Lambda_{C_1}(\rho)} = \frac{7}{6} > 1$, whereas $C_2|_{\{u,v\}} \in \{F,L,H,T\}^2 \setminus \{HT,TH\}$ yields a trace norm in $\{1, \frac{\sqrt{3}}{2}, \frac{1}{2}\}$, every element of which is at most $1$.
+\item \textbf{Case 1b1 / 2a:} Place $\rhopt$ on $\{u,v\}$. Then $C_1|_{\{u,v\}} \in \{FL, LF\}$ gives $\norm{\Lambda_{C_1}(\rho)} = \frac{2+\sqrt{5}}{4} > 1$, whereas $C_2|_{\{u,v\}} \notin \{FL, LF\}$ yields a trace norm in $\{1, \frac{1+2\sqrt{2}}{4}, \frac{\sqrt{5}+\sqrt{21}}{8}, \sqrt{\frac{13}{32}}\}$, every element of which is at most $1$.
 \item \textbf{Case 1b2:} Place $\rhobell$ on $(a,b,c,e)$. Then $\norm{\Lambda_{C_1}(\rho)} = 2 > 1$ and $\norm{\Lambda_{C_2}(\rho)} = 1$.
 \item \textbf{Case 2b:} Place $\omega_4$ on $(a,b,c,e)$. Then $\norm{\Lambda_{C_1}(\rho)} = \frac{11}{10} > 1$ and $\norm{\Lambda_{C_2}(\rho)} = \frac{7+2\sqrt{2}}{10} < 1$.
 \end{itemize}
-In every case $\norm{\Lambda_{C_1}(\rho)} > 1$ and $\norm{\Lambda_{C_2}(\rho)} \le 1$.
+In every case $\norm{\Lambda_{C_1}(\rho)} > 1$ and $\norm{\Lambda_{C_2}(\rho)} \le 1$, with at most four active parties (sufficient, without claiming minimality).
 \end{proof}
 
 \section{Proof of Theorem~3: Sharp Local-Dimension Dichotomy}
 \label{sec:thm3}
 
-Notice that in the proof of Theorem~\ref{thm:main_d3}, three of the four building blocks ($\rhopt$, $\rhobell$, $\omega_4$) ALREADY live on qubits ($d = 2$)! The \emph{only} step in Theorem~\ref{thm:main_d3} that required local dimension $d = 3$ was Case~1a, which placed the $3 \times 3$ chessboard state $\rho_c$ on a single pair $\{u,v\}$. When $r = 2$, no extra parties are available, and on $\C^2 \otimes \C^2$ the Peres-Horodecki theorem~\cite{HHH96} makes Case~1a impossible for $C_1 = R_{12}, C_2 = T_2$. Remarkably, as soon as $r \ge 3$, the additional party (or parties) unlocks a complete pure-qubit replacement for Case~1a!
+In the proof of Theorem~\ref{thm:main_d3}, three of the four building blocks ($\rhopt$, $\rhobell$, and $\omega_4$) reside on qubits ($d = 2$). The sole step requiring local dimension $d = 3$ is Case~1a, which places the $3 \times 3$ chessboard state $\rho_c$ on a single pair $\{u,v\}$. At $r = 2$, no additional parties exist, and on $\C^2 \otimes \C^2$ the Horodecki separability theorem~\cite{HHH96} precludes Case~1a for $(C_1, C_2) = (R_{12}, T_2)$. For every $r \ge 3$, however, the additional party or parties enable a complete qubit-only replacement for Case~1a using mixed qubit density matrices. Note that mixed states are essential here: by Theorem~\ref{thm:classification}(c), any three-qubit pure state $\ket{\psi}$ detected by $T_1$ satisfies $\norm{\Lambda_{LFF}(\ket{\psi}\bra{\psi})} = S_{1|23}(\ket{\psi})^2 > 1$, hence $S_{1|23}(\ket{\psi}) > 1$ and $S_{2|13}(\ket{\psi}) \ge 1$, which forces $\norm{\Lambda_{HTF}(\ket{\psi}\bra{\psi})} = S_{1|23}(\ket{\psi}) S_{2|13}(\ket{\psi}) > 1$ as well; thus pure states alone cannot separate $T_1$ from $R_{12}$.
 
-\begin{lemma}[All-$(r \ge 3)$ pure-qubit split of Case~1a]
+\begin{lemma}[All-$(r \ge 3)$ qubit split of Case~1a]
 \label{lem:qubit_split}
-Let $r \ge 3$, and suppose $(C_1, C_2)$ satisfies Case~1a of Lemma~\ref{lem:comb_thm2}. Then at least one of the following three pure-qubit subcases holds:
+Let $r \ge 3$, and suppose $(C_1, C_2)$ satisfies Case~1a of Lemma~\ref{lem:comb_thm2}. Then at least one of the following three qubit subcases holds:
 \begin{enumerate}[label=\textbf{Subcase \arabic*:},leftmargin=*,nosep]
 \item[\textbf{Subcase 1a.1}] ($\rhosh$ on $\{u,v,w\}$): There exist three distinct parties $u,v,w \in [r]$ such that $(u,v)$ crosses $(H,T)$ in $C_1$, $w \in F_1 \cup L_1$, and $(u,v)$ does \emph{not} cross $(H,T)$ in $C_2$.
 \item[\textbf{Subcase 1a.2}] ($\rho_W(1/2)$ on $\{x,y\}$): There exist distinct $x,y \in [r]$ such that $(x,y)$ crosses $(H,T)$ in $C_1$, and $(x,y)$ crosses neither $(H,T)$ nor $(F,L)$ in $C_2$.
@@ -401,53 +413,53 @@ By Case~1a, there exist distinct $u, v \in [r]$ with (after applying $g_{HT}$ to
 \begin{proof}[Proof of Theorem~\ref{thm:dichotomy}]
 \textbf{Part (a).} For $r = 2$, we have $N(2) = 2$ with non-trivial classes $T_2 = [(\{1\},\{2\},\emptyset,\emptyset)]$ and $R_{12} = [(\emptyset,\emptyset,\{1\},\{2\})]$. On $\C^2 \otimes \C^2$, every state with $\norm{\rho^{T_2}} \le 1$ is PPT and therefore separable by the Horodecki theorem~\cite{HHH96}, which implies $\norm{R_{12}(\rho)} \le 1$ because permutation maps are contractive on separable states~\cite{HHH06}. Hence no two-qubit state satisfies $\norm{R_{12}(\rho)} > 1$ and $\norm{\rho^{T_2}} \le 1$, so operational independence fails at $(2,2)$. By contrast, $\rhopt$ on $\C^2 \otimes \C^2$ satisfies $\norm{(\rhopt)^{T_2}} = \frac{2+\sqrt{5}}{4} > 1 > \frac{1+2\sqrt{2}}{4} = \norm{R_{12}(\rhopt)}$, confirming Definition-1 norm distinction at $(2,2)$. Together with Theorem~\ref{thm:main_d3} (which establishes operational independence at $d \ge 3$), this proves $d_{\min}^{\mathrm{op}}(2) = 3$.
 
-\textbf{Part (b).} Fix $r \ge 3$ and distinct $C_1, C_2 \in \mathcal{C}_r$. Apply Lemma~\ref{lem:comb_thm2}. In Cases 1b1/2a, 1b2, and 2b, the witnesses from Theorem~\ref{thm:main_d3} ($\rhopt$, $\rhobell$, and $\omega_4$) are already pure-qubit states on two or four qubits. In Case~1a, apply Lemma~\ref{lem:qubit_split} and pad inactive qubits with $\ket{0}\bra{0}$:
+\textbf{Part (b).} Fix $r \ge 3$ and distinct $C_1, C_2 \in \mathcal{C}_r$. Apply Lemma~\ref{lem:comb_thm2}. In Cases 1b1/2a, 1b2, and 2b, the witnesses from Theorem~\ref{thm:main_d3} ($\rhopt$, $\rhobell$, and $\omega_4$) are already qubit density matrices on two or four qubits. In Case~1a, apply Lemma~\ref{lem:qubit_split} and pad inactive qubits with $\ket{0}\bra{0}$:
 \begin{itemize}[nosep]
 \item \textbf{Subcase 1a.1:} Place $\rhosh$ on $(u,v,w)$. Then $C_1|_{\{u,v,w\}} \in \{HTF, HTL, THF, THL\}$, so Proposition~\ref{prop:block6}(b) yields $\norm{\Lambda_{C_1}(\rho)} \ge \frac{200391}{198850} > 1$. Because $(u,v)$ does not cross $(H,T)$ in $C_2$, $C_2|_{\{u,v,w\}} \notin \{HTF, HTL, THF, THL\}$, so Proposition~\ref{prop:block6}(a),(c) yields $\norm{\Lambda_{C_2}(\rho)} \le 1$.
-\item \textbf{Subcase 1a.2:} Place $\rho_W(1/2)$ on $(x,y)$. Then $C_1|_{\{x,y\}} \in \{HT, TH\}$ gives $\norm{\Lambda_{C_1}(\rho)} = \frac{5}{4} > 1$, while $C_2|_{\{x,y\}} \notin \{HT, TH, FL, LF\}$ yields a norm in $\{1, \frac{\sqrt{14}}{4}, \frac{\sqrt{7}}{4}\} \le 1$ by Proposition~\ref{prop:blocks15}.
-\item \textbf{Subcase 1a.3:} Embed the $3 \times 3$ chessboard state $\rho_c$ into the four-qubit space $(\C^2_{u_1} \otimes \C^2_{u_2}) \otimes (\C^2_{v_1} \otimes \C^2_{v_2}) \cong \C^4 \otimes \C^4$ via the isometric encoding $\ket{0} \mapsto \ket{00}$, $\ket{1} \mapsto \ket{01}$, $\ket{2} \mapsto \ket{10}$. Grouping the two qubits $(u_1, u_2)$ into super-party $A$ and $(v_1, v_2)$ into super-party $B$, the four-qubit role $(H,H,T,T)$ puts all four indices of $(u_1,u_2)$ into rows and all four indices of $(v_1,v_2)$ into columns, which coincides up to zero-padded rows/columns with $R_{AB}(\rho_c)$ and therefore yields $\norm{\Lambda_{C_1}(\rho)} = \norm{R(\rho_c)} = \frac{7}{6} > 1$. Meanwhile, the four-qubit role $(F,F,L,L)$ keeps both ket-bra pairs of $A = (u_1,u_2)$ un-transposed and transposes both qubits of $B = (v_1,v_2)$, coinciding up to zero-padding with $\rho_c^{T_B}$ and therefore yielding $\norm{\Lambda_{C_2}(\rho)} = \norm{\rho_c^{T_B}} = 1$ (since $\rho_c$ is exact PPT!).
+\item \textbf{Subcase 1a.2:} Place $\rho_W(1/2)$ on $(x,y)$. Then $C_1|_{\{x,y\}} \in \{HT, TH\}$ gives $\norm{\Lambda_{C_1}(\rho)} = \frac{5}{4} > 1$, while $C_2|_{\{x,y\}} \notin \{HT, TH, FL, LF\}$ yields a trace norm in $\{1, \frac{\sqrt{14}}{4}, \frac{\sqrt{7}}{4}\}$, every element of which is at most $1$ by Proposition~\ref{prop:blocks15}.
+\item \textbf{Subcase 1a.3:} Embed the $3 \times 3$ chessboard state $\rho_c$ into the four-qubit space $(\C^2_{u_1} \otimes \C^2_{u_2}) \otimes (\C^2_{v_1} \otimes \C^2_{v_2}) \cong \C^4 \otimes \C^4$ via the real isometric encoding $V : \C^3 \to \C^4$ defined by $V\ket{0} = \ket{00}$, $V\ket{1} = \ket{01}$, $V\ket{2} = \ket{10}$, setting $\widehat{\rho} = (V \otimes V)\rho_c(V \otimes V)^\dagger$. Grouping $(u_1, u_2)$ into super-party $A$ and $(v_1, v_2)$ into super-party $B$, the four-qubit role $(H,H,T,T)$ puts all four indices of $A$ into rows and all four indices of $B$ into columns, coinciding up to row/column permutations with $(V \otimes V) R_{AB}(\rho_c) (V \otimes V)^T$ and therefore yielding $\norm{\Lambda_{C_1}(\rho)} = \norm{R(\rho_c)} = \frac{7}{6} > 1$. Meanwhile, the four-qubit role $(F,F,L,L)$ keeps both qubits of $A$ un-transposed and transposes both qubits of $B$, giving $(V \otimes V) \rho_c^{T_B} (V \otimes V)^\dagger$ and therefore $\norm{\Lambda_{C_2}(\rho)} = \norm{\rho_c^{T_B}} = 1$ (since $\rho_c$ is exact PPT).
 \end{itemize}
-In all six branches, $\rho$ is an explicit state on $(\C^2)^{\otimes r}$ supported on at most four active qubits satisfying $\norm{\Lambda_{C_1}(\rho)} > 1$ and $\norm{\Lambda_{C_2}(\rho)} \le 1$. Thus $d_{\min}^{\mathrm{op}}(r) = 2$ for every $r \ge 3$.
+In all six branches, $\rho$ is an explicit density matrix on $(\C^2)^{\otimes r}$ supported on at most four active qubits satisfying $\norm{\Lambda_{C_1}(\rho)} > 1$ and $\norm{\Lambda_{C_2}(\rho)} \le 1$. Thus $d_{\min}^{\mathrm{op}}(r) = 2$ for every $r \ge 3$.
 \end{proof}
 
 \section{Formal Mechanization and Multi-Layer Verification Ledger}
 \label{sec:verification}
 
-To eliminate any possibility of combinatorial oversight or numerical precision error, every component of our proof is backed by an open-source, five-layer reproducible verification suite in the companion repository at
+The mathematical proofs above are accompanied by a five-layer reproducible verification suite (Python~3.12 and Lean~4.36.0) hosted at
 \url{https://github.com/lluiseriksson/clarisse-wocjan-permutation-criteria}.
-Table~\ref{tab:verification} delineates the exact scope of each verification layer without overclaiming.
+Table~\ref{tab:verification} delineates the exact scope verified by each layer.
 
 \begin{table}[t]
 \centering
-\caption{Exact coverage ledger across all five verification layers. Lean~4.36.0 mechanizes the universal all-$r$ combinatorial exhaustion theorems and exact integer algebra using \texttt{Init} only (zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$); exact-$\Q$ Python scripts verify all spectral/primal-dual certificates and finite-range exhaustive checks.}
+\caption{Exact coverage ledger across all five verification layers. Lean~4.36.0 mechanizes the universal all-$r$ combinatorial exhaustion lemmas and exact integer algebra using \texttt{Init} only (zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, verified axiom footprint $\{\texttt{propext}\} \subsetneq \{\texttt{propext}, \texttt{Quot.sound}\}$); exact-$\Q$ Python scripts check permutation cosets, rational spectral/primal-dual certificates, and finite-range ordered pairs.}
 \label{tab:verification}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
 Layer & Artifact & Exact verified scope \\
 \midrule
-1 (Exact $\Q$) & \texttt{verify/verify\_zero\_float.py}\newline \texttt{verify/certs\_data.py} & AST zero-float audit $(0,0,0)$ on both files; exact $S_{2r}/\cT \bmod \tau$ bijection ($r=2,3,4$); Burnside count $N(r)$ ($r=2,\dots,6$); exact projector, Faddeev-LeVerrier charpoly, and partial-trace checks for Blocks~1 through~5; Descartes PSD/PPT, exact primal $W$ ($LDL^T$), Cauchy-Schwarz, and $11$ exact matrix Cauchy-Schwarz duals $Y$ covering all $64$ configs of Block~6; exhaustive ordered-pair checks for $r=2,\dots,6$ (Thm~\ref{thm:main_d3}: $68{,}074$ pairs) and $r=3,\dots,6$ (Thm~\ref{thm:dichotomy}: $68{,}072$ pairs). \\
+1 (Exact $\Q$) & \texttt{verify/verify\_zero\_float.py}\newline \texttt{verify/certs\_data.py} & Syntactic AST audit $(0,0,0)$ for float literals, \texttt{float()} calls, and float-library imports in both files; full permutation enumeration of $S_{2r}$ for $r=2,3,4$ ($24$, $720$, $40{,}320$ permutations) confirming $R_\sigma = \sigma^{-1}(O)$, coset sizes $2(r!)^2$, left-$\tau$ action, and exact bijection with $\Omega_r/V_4$; Burnside counts $N(r)$ ($r=2,\dots,6$); exact projector, Faddeev-LeVerrier charpoly, and partial-trace checks for Blocks~1 through~5 and unfiltered Shifts UPB; Descartes PSD/PPT, exact primal $W$ ($LDL^T$), Cauchy-Schwarz, and $11$ exact matrix Cauchy-Schwarz duals $Y$ covering all $64$ configs of Block~6; exhaustive ordered-pair checks for $r=2,\dots,6$ (Thm~\ref{thm:main_d3}: $68{,}074$ pairs) and $r=3,\dots,6$ (Thm~\ref{thm:dichotomy}: $68{,}072$ pairs). \\
 \addlinespace[2pt]
-2 (High-prec) & \texttt{verify/hp\_check.py} & $110$-digit working precision (\texttt{mpmath}), confirming all closed forms for Blocks~1 through~5, the $4$-qubit embedding of $\rho_c$, and all $64$ configs of $\rhosh$ to error $\le 2.07 \times 10^{-56} < 10^{-50}$. \\
+2 (High-prec) & \texttt{verify/hp\_check.py} & $110$-digit working precision (\texttt{mpmath}), confirming all closed-form norms for Blocks~1 through~5, the $4$-qubit embedding of $\rho_c$, the $3$ unfiltered Shifts single-realignment cuts, and the $8$ PPT/id norms of $\rhosh$ to maximum observed discrepancy $5.77 \times 10^{-56} < 10^{-50}$, plus evaluating all $64$ configs of $\rhosh$ to confirm $V_4$-orbit agreement ($<10^{-50}$) and threshold separation ($>1.0167$ vs $<0.984$). \\
 \addlinespace[2pt]
-3 (Tests) & \texttt{tests/test\_clarisse\_wocjan.py} & \texttt{pytest -W error} ($8$ tests), including adversarial negative controls: $(r,d)=(2,2)$ PPT dominance on $200$ random $2 \times 2$ PPT states, perturbed primal $W$ rejection by $LDL^T$, perturbed dual $Y$ and naive $Y=I$ failure, $V_4$-invariance, and rectangular tensor multiplicativity. \\
+3 (Tests) & \texttt{tests/test\_clarisse\_wocjan.py} & \texttt{pytest -W error} ($8$ tests), including adversarial negative controls: $(r,d)=(2,2)$ PPT dominance on $200$ sampled $2 \times 2$ PPT states, perturbed primal $W$ rejection by $LDL^T$, perturbed dual $Y$ and naive $Y=I$ failure, $V_4$-invariance, and rectangular tensor multiplicativity. \\
 \addlinespace[2pt]
-4 (Lean~4) & \texttt{lean/ClarisseWocjan.lean}\newline \texttt{lean/AuditAxioms.lean} & Lean~4.36.0 (\texttt{Init}-only, \texttt{-DwarningAsError=true}, standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$): $14$ audited theorems mechanizing $V_4$ group laws (\texttt{klein4\_\allowbreak act\_\allowbreak mul}, \texttt{cwEq\_*}), \texttt{burnsideN\_\allowbreak values} ($r=2,\dots,6$), universal all-$r$ \texttt{theorem2\_\allowbreak combinatorial\_\allowbreak exhaustion} (Lemma~\ref{lem:comb_thm2}), universal all-$(r \ge 3)$ \texttt{theorem3\_\allowbreak qubit\_\allowbreak case1a\_\allowbreak split} (Lemma~\ref{lem:qubit_split}) and \texttt{theorem3\_\allowbreak qubit\_\allowbreak combinatorial\_\allowbreak exhaustion}, \texttt{block1\_\allowbreak rhoC\_\allowbreak projector\_\allowbreak and\_\allowbreak ppt}, \texttt{block1\_\allowbreak rhoC\_\allowbreak realignment\_\allowbreak spectrum}, and \texttt{witness\_\allowbreak block\_\allowbreak strict\_\allowbreak inequalities}. \\
+4 (Lean~4) & \texttt{lean/ClarisseWocjan.lean}\newline \texttt{lean/AuditAxioms.lean} & Lean~4.36.0 (\texttt{Init}-only, \texttt{-DwarningAsError=true}, verified axiom footprint $\{\texttt{propext}\} \subsetneq \{\texttt{propext}, \texttt{Quot.sound}\}$): $14$ audited theorems mechanizing $V_4$ group laws (\texttt{klein4\_\allowbreak act\_\allowbreak mul}, \texttt{cwEq\_*}), \texttt{burnsideN\_\allowbreak values} ($r=2,\dots,6$), universal all-$r$ \texttt{theorem2\_\allowbreak combinatorial\_\allowbreak exhaustion} (Lemma~\ref{lem:comb_thm2}), universal all-$(r \ge 3)$ \texttt{theorem3\_\allowbreak qubit\_\allowbreak case1a\_\allowbreak split} (Lemma~\ref{lem:qubit_split}) and \texttt{theorem3\_\allowbreak qubit\_\allowbreak combinatorial\_\allowbreak exhaustion}, \texttt{block1\_\allowbreak rhoC\_\allowbreak projector\_\allowbreak and\_\allowbreak ppt}, \texttt{block1\_\allowbreak rhoC\_\allowbreak realignment\_\allowbreak spectrum}, and integer-scaled comparisons \texttt{witness\_\allowbreak block\_\allowbreak strict\_\allowbreak inequalities}. \\
 \addlinespace[2pt]
-5 (Parity) & \texttt{verify/check\_tex\_parity.py}\newline \texttt{verify/make\_figures.py} & Automated parser checking real numeric cells in \texttt{paper/main.tex} against exact/$50$-digit values and enforcing zero prohibited prose dashes; figures generated from exact/\texttt{mpmath} values. \\
+5 (Parity) & \texttt{verify/check\_tex\_parity.py}\newline \texttt{verify/make\_figures.py} & Automated parser checking real numeric cells and directed certificate inequalities in \texttt{paper/main.tex} against exact/$50$-digit values and enforcing zero prohibited prose dashes; figures generated from \texttt{mpmath} values. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{remark}[Scope honesty between Lean~4 and exact-$\Q$ layers]
 \label{rem:lean_honesty}
-The Lean~4.36.0 development (\texttt{lean/ClarisseWocjan.lean}, $1{,}208$ lines) mechanizes the full universal all-$r$ combinatorial exhaustion proofs of Theorems~\ref{thm:main_d3} and~\ref{thm:dichotomy} (Lemmas~\ref{lem:comb_thm2} and~\ref{lem:qubit_split}), the Klein four-group equivalence laws, the exact Burnside values for $r \in \{2,\dots,6\}$, the exact integer projector/PPT/realignment spectrum of $\rho_c$, and the exact integer-scaled witness inequalities, using only \texttt{Init} with verified axiom footprint strictly $\subseteq \{\texttt{propext}\} \subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (no \texttt{Classical.choice}, no \texttt{sorry}, no \texttt{admit}, no \texttt{native\_decide}). The linear-algebraic spectral certifications of Blocks~2 through~6 (including the $8 \times 8$ exact rational primal and $11$ dual matrices for $\rhosh$) and the finite-range $S_{2r}/\cT \bmod \tau$ bijection checks are verified independently in pure exact $\Q$ by \texttt{verify/verify\_zero\_float.py} and confirmed numerically to $>55$ decimal digits by \texttt{verify/hp\_check.py}.
+The Lean~4.36.0 development (\texttt{lean/ClarisseWocjan.lean}, $1{,}208$ lines) mechanizes the full universal all-$r$ combinatorial exhaustion proofs of Theorems~\ref{thm:main_d3} and~\ref{thm:dichotomy} (Lemmas~\ref{lem:comb_thm2} and~\ref{lem:qubit_split}), the Klein four-group equivalence laws, the exact Burnside values for $r \in \{2,\dots,6\}$, the exact integer projector/PPT/realignment Gram identities of $\rho_c$, and elementary integer-scaled inequalities (\texttt{witness\_block\_strict\_inequalities}, which does not formalize matrix trace-norm derivations), using only \texttt{Init} with combined audited axiom footprint equal to $\{\texttt{propext}\} \subsetneq \{\texttt{propext}, \texttt{Quot.sound}\}$ ($9$ declarations depend on no axioms, $5$ depend only on \texttt{propext}, and $0$ depend on \texttt{Classical.choice}, \texttt{Quot.sound}, or \texttt{sorryAx}). The linear-algebraic spectral certifications of Blocks~2 through~6 (including the $8 \times 8$ exact rational primal and $11$ dual matrices for $\rhosh$) and the finite-range $S_{2r}$ permutation-coset bijection checks ($r=2,3,4$) are checked in pure exact $\Q$ by \texttt{verify/verify\_zero\_float.py} and corroborated numerically by \texttt{verify/hp\_check.py}.
 \end{remark}
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-We have completely resolved the Clarisse-Wocjan conjecture~\cite{ClarisseWocjan06} for every party number $r \ge 2$ and every equal local dimension $d \ge 2$. Reinterpreting the Wocjan-Horodecki and Clarisse-Wocjan equivalence rules as a $\Z_2 \times \Z_2$ action on balanced four-part partitions $(F,L,H,T)$ exposes both a transparent Burnside derivation of $N(r)$ and a compact four-case combinatorial exhaustion valid for every $r \ge 2$. Four fixed exact-rational building blocks of support at most $4$ establish full operational independence for all $r \ge 2$ and $d \ge 3$, while a further three-way split of the realignment-dominance case replaces the single qutrit witness by the locally filtered three-qubit Shifts UPB state, the two-qubit Werner state, and a four-qubit embedding of the chessboard state, establishing the sharp dichotomy $d_{\min}^{\mathrm{op}}(2) = 3$ and $d_{\min}^{\mathrm{op}}(r) = 2$ for all $r \ge 3$.
+We have completely resolved the operational-independence conjecture of Clarisse and Wocjan~\cite{ClarisseWocjan06} for every party number $r \ge 2$ and every equal local dimension $d \ge 2$. Reinterpreting the Wocjan-Horodecki and Clarisse-Wocjan equivalence rules as a $\Z_2 \times \Z_2$ action on balanced four-part partitions $(F,L,H,T)$ yields a direct Burnside derivation of $N(r)$ and a four-case combinatorial exhaustion valid for every $r \ge 2$. Four fixed exact-rational building blocks of support at most $4$ establish full ordered-pair operational independence for all $r \ge 2$ and $d \ge 3$, while a further three-way split of the realignment-dominance case replaces the single qutrit witness by the locally filtered three-qubit Shifts UPB state, the two-qubit isotropic state, and a four-qubit embedding of the chessboard state, establishing the sharp threshold $d_{\min}^{\mathrm{op}}(2) = 3$ and $d_{\min}^{\mathrm{op}}(r) = 2$ for every $r \ge 3$.
 
 \appendix
 
@@ -491,7 +503,7 @@ $\rhobell = \ket{\psi}\bra{\psi}$ with $\ket{\psi} = \frac{1}{2}(\ket{0000} + \k
 \paragraph{Block 4 ($\omega_4$ on $(\C^2)^{\otimes 4}$).}
 $\omega_4 = \frac{2}{5}\rho_1 + \frac{3}{5}\bigl(\frac{I_4}{4} \otimes \ket{11}\bra{11}_{ce}\bigr)$, where $\rho_1 = \frac{1}{2}(\ket{u_0}\bra{u_0} + \ket{u_1}\bra{u_1})$, $\ket{u_0} = \frac{1}{\sqrt{2}}(\ket{0000}+\ket{1100})$, and $\ket{u_1} = \frac{1}{\sqrt{2}}(\ket{0001}+\ket{1110})$.
 
-\paragraph{Block 5 ($\rho_W(1/2)$ on $\C^2 \otimes \C^2$).}
+\paragraph{Block 5 (two-qubit isotropic state $\rho_W(1/2)$ on $\C^2 \otimes \C^2$).}
 \[
 \rho_W(1/2) = \frac{1}{8}
 \begin{pmatrix}
@@ -502,50 +514,60 @@ $\omega_4 = \frac{2}{5}\rho_1 + \frac{3}{5}\bigl(\frac{I_4}{4} \otimes \ket{11}\
 \end{pmatrix}.
 \]
 
-\subsection{Explicit construction and complete 20-orbit certification of Block 6 (\texorpdfstring{$\rhosh$}{rho\_Shifts\^{}filt})}
+\subsection{Explicit matrix and complete 20-orbit certification of Block 6 (\texorpdfstring{$\rhosh$}{rho\_Shifts\^{}filt})}
 
-Let $A_{\mathrm{Shifts}} = 4(I_8 - P_{\mathrm{Shifts}}) \in \Z^{8 \times 8}$ be the exact integer matrix for the three-qubit Shifts UPB projector complement, and let $f = (2,5) \otimes (2,1) \otimes (2,3) = (8, 12, 4, 6, 20, 30, 10, 15)^T$ be the diagonal entries of $F = \diag(2,5) \otimes \diag(2,1) \otimes \diag(2,3)$. Then
+Let $A_{\mathrm{Shifts}} = 4(I_8 - P_{\mathrm{Shifts}}) \in \Z^{8 \times 8}$ be the exact integer matrix for the three-qubit Shifts UPB projector complement, and let $f = (2,5) \otimes (2,1) \otimes (2,3) = (8, 12, 4, 6, 20, 30, 10, 15)^T$ be the diagonal entries of $F = \diag(2,5) \otimes \diag(2,1) \otimes \diag(2,3)$. Then $\rhosh = \frac{1}{3977} B$, where $B = \diag(f)\, A_{\mathrm{Shifts}}\, \diag(f)$ is the exact symmetric integer matrix
 \[
-\rhosh = \frac{1}{3977} \diag(f)\, A_{\mathrm{Shifts}}\, \diag(f),
+B = 3977\,\rhosh =
+\begin{pmatrix}
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 432 & 0 & -72 & 0 & 360 & 0 & 180 \\
+0 & 0 & 48 & 24 & 0 & 0 & -40 & 60 \\
+0 & -72 & 24 & 72 & 0 & 180 & 60 & 0 \\
+0 & 0 & 0 & 0 & 1200 & -600 & 200 & 300 \\
+0 & 360 & 0 & 180 & -600 & 1800 & 300 & 0 \\
+0 & 0 & -40 & 60 & 200 & 300 & 200 & 0 \\
+0 & 180 & 60 & 0 & 300 & 0 & 0 & 225
+\end{pmatrix},
 \]
-where $\Tr(\diag(f) A_{\mathrm{Shifts}} \diag(f)) = 3977$ and $\Tr((\rhosh)^2) = \frac{159577}{385769} \approx 0.413660$.
+with $\Tr(B) = 3977$, $\Tr(B^2) = 6542657$, and purity $\Tr((\rhosh)^2) = \frac{159577}{385769} \approx 0.413659$.
 
-Table~\ref{tab:shifts_orbits} lists all $20$ $V_4$-orbits of the $64$ three-party role assignments $\{F,L,H,T\}^3$, together with each orbit's cardinality, matrix shape, exact certification method in \texttt{verify/\allowbreak verify\_\allowbreak zero\_\allowbreak float.py} (using exact rational $W \in \frac{1}{100}\Z^{8 \times 8}$ and $11$ exact rational dual matrices $Y \succ 0$ stored in \texttt{verify/\allowbreak certs\_\allowbreak data.py}), certified exact bound, and high-precision ($50$-digit) trace norm.
+Table~\ref{tab:shifts_orbits} lists all $20$ $V_4$-orbits of the $64$ three-party role assignments $\{F,L,H,T\}^3$, together with each orbit's cardinality, matrix shape, exact rational certification method in \texttt{verify/\allowbreak verify\_\allowbreak zero\_\allowbreak float.py} (using exact rational $W \in \frac{1}{100}\Z^{8 \times 8}$ and $11$ exact rational dual matrices $Y \succ 0$ stored in \texttt{verify/\allowbreak certs\_\allowbreak data.py}), exact squared dual value $q = \Tr(Y)\Tr(Y^{-1}M^TM) < 1$ (where applicable), safely directed certified bound, and numerical trace norm ($9$ decimal places, computed at $110$-digit working precision).
 
 \begin{table}[t]
 \centering
-\caption{Complete certification of all $20$ $V_4$-orbits ($64$ role assignments) of $\rhosh$. Every non-detecting orbit is rigorously certified $\le 1$ in exact rational arithmetic via PPT, Cauchy-Schwarz (CS), or an explicit rational matrix Cauchy-Schwarz dual $Y \succ 0$ (Lemma~\ref{lem:primal_dual}(b)).}
+\caption{Complete certification of all $20$ $V_4$-orbits ($64$ role assignments) of $\rhosh$. All decimal bounds in the certified-bound column are directed safely outward (rounded down for lower bounds, up for upper bounds). For the $11$ dual-certified orbits, the exact rational squared upper bound $q = \Tr(Y)\Tr(Y^{-1}M^TM) < 1$ is recorded explicitly.}
 \label{tab:shifts_orbits}
-\small
-\begin{tabular}{@{}lcclcc@{}}
+\scriptsize
+\begin{tabular}{@{}lcclllc@{}}
 \toprule
-Orbit rep. & Size & Shape & Exact-$\Q$ certificate & Certified bound & Exact norm ($9$ dec.) \\
+Rep. & Size & Shape & Exact-$\Q$ certificate & Exact rational certificate value & Safe bound & Num.\ norm ($9$ dec.) \\
 \midrule
-\texttt{HTF} & $4$ & $8 \times 8$ & Primal contraction $W$ ($LDL^T$) & $\ge 1.0077496$ & $1.016738162$ \\
-\texttt{FFF} & $2$ & $8 \times 8$ & Exact PSD (Descartes) & $= 1$ & $1.000000000$ \\
-\texttt{FFL} & $2$ & $8 \times 8$ & Exact PPT (Descartes) & $= 1$ & $1.000000000$ \\
-\texttt{FLF} & $2$ & $8 \times 8$ & Exact PPT (Descartes) & $= 1$ & $1.000000000$ \\
-\texttt{FLL} & $2$ & $8 \times 8$ & Exact PPT (Descartes) & $= 1$ & $1.000000000$ \\
-\texttt{FHT} & $4$ & $8 \times 8$ & Dual $Y$ ($8 \times 8$, $LDL^T$) & $\le 0.9936129$ & $0.983592804$ \\
-\texttt{FHF} & $4$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$, $LDL^T$) & $\le 0.9835936$ & $0.979569518$ \\
-\texttt{FHL} & $4$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$, $LDL^T$) & $\le 0.9835936$ & $0.979569518$ \\
-\texttt{HFF} & $4$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$, $LDL^T$) & $\le 0.9762290$ & $0.972977385$ \\
-\texttt{HFL} & $4$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$, $LDL^T$) & $\le 0.9762290$ & $0.972977385$ \\
-\texttt{HFT} & $4$ & $8 \times 8$ & Dual $Y$ ($8 \times 8$, $LDL^T$) & $\le 0.9950315$ & $0.967921163$ \\
-\texttt{FFH} & $4$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$, $LDL^T$) & $\le 0.9271331$ & $0.924350370$ \\
-\texttt{FLH} & $4$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$, $LDL^T$) & $\le 0.9271331$ & $0.924350370$ \\
-\texttt{HHT} & $2$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$, $LDL^T$) & $\le 0.9160502$ & $0.897687709$ \\
-\texttt{HHF} & $4$ & $32 \times 2$ & Exact CS ($k=2$) & $\le 0.9095707$ & $0.858387509$ \\
-\texttt{HTH} & $2$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$, $LDL^T$) & $\le 0.8696611$ & $0.850100525$ \\
-\texttt{HTT} & $2$ & $4 \times 16$ & Dual $Y$ ($4 \times 4$, $LDL^T$) & $\le 0.8473043$ & $0.827541224$ \\
-\texttt{HFH} & $4$ & $32 \times 2$ & Exact CS ($k=2$) & $\le 0.9095707$ & $0.783224912$ \\
-\texttt{FHH} & $4$ & $32 \times 2$ & Exact CS ($k=2$) & $\le 0.9095707$ & $0.767200788$ \\
-\texttt{HHH} & $2$ & $64 \times 1$ & Exact CS ($k=1$, exact) & $= 0.6431636$ & $0.643163642$ \\
+\texttt{HTF} & $4$ & $8 \times 8$ & Primal $W$ ($LDL^T$) & $\Tr(W^TM) = 200391/198850$ & $\ge 1.0077495$ & $1.016738162$ \\
+\texttt{FFF} & $2$ & $8 \times 8$ & Exact PSD & $\Tr(\rhosh) = 1$ & $= 1$ & $1.000000000$ \\
+\texttt{FFL} & $2$ & $8 \times 8$ & Exact PPT & $(\rhosh)^{T_3} = \rhosh \succeq 0$ & $= 1$ & $1.000000000$ \\
+\texttt{FLF} & $2$ & $8 \times 8$ & Exact PPT & $(\rhosh)^{T_2} = \rhosh \succeq 0$ & $= 1$ & $1.000000000$ \\
+\texttt{FLL} & $2$ & $8 \times 8$ & Exact PPT & $(\rhosh)^{T_{23}} = \rhosh \succeq 0$ & $= 1$ & $1.000000000$ \\
+\texttt{FHT} & $4$ & $8 \times 8$ & Dual $Y$ ($8 \times 8$) & $q = 836237099776/847022577537$ & $\le 0.9936130$ & $0.983592804$ \\
+\texttt{FHF} & $4$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$) & $q = 7604995268/7860814913$ & $\le 0.9835936$ & $0.979569518$ \\
+\texttt{FHL} & $4$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$) & $q = 7604995268/7860814913$ & $\le 0.9835936$ & $0.979569518$ \\
+\texttt{HFF} & $4$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$) & $q = 3542276287/3716884315$ & $\le 0.9762290$ & $0.972977385$ \\
+\texttt{HFL} & $4$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$) & $q = 3542276287/3716884315$ & $\le 0.9762290$ & $0.972977385$ \\
+\texttt{HFT} & $4$ & $8 \times 8$ & Dual $Y$ ($8 \times 8$) & $q = 60571913415/61178334172$ & $\le 0.9950315$ & $0.967921163$ \\
+\texttt{FFH} & $4$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$) & $q = 3004606440/3495452909$ & $\le 0.9271331$ & $0.924350370$ \\
+\texttt{FLH} & $4$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$) & $q = 3004606440/3495452909$ & $\le 0.9271331$ & $0.924350370$ \\
+\texttt{HHT} & $2$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$) & $q = 477806695/569395044$ & $\le 0.9160503$ & $0.897687709$ \\
+\texttt{HHF} & $4$ & $32 \times 2$ & Exact CS ($k=2$) & $q = 319154/385769$ & $\le 0.9095708$ & $0.858387509$ \\
+\texttt{HTH} & $2$ & $16 \times 4$ & Dual $Y$ ($4 \times 4$) & $q = 2847004849/3764333902$ & $\le 0.8696611$ & $0.850100525$ \\
+\texttt{HTT} & $2$ & $4 \times 16$ & Dual $Y$ ($4 \times 4$) & $q = 8545572/11903161$ & $\le 0.8473044$ & $0.827541224$ \\
+\texttt{HFH} & $4$ & $32 \times 2$ & Exact CS ($k=2$) & $q = 319154/385769$ & $\le 0.9095708$ & $0.783224912$ \\
+\texttt{FHH} & $4$ & $32 \times 2$ & Exact CS ($k=2$) & $q = 319154/385769$ & $\le 0.9095708$ & $0.767200788$ \\
+\texttt{HHH} & $2$ & $64 \times 1$ & Exact CS ($k=1$) & $\norm{M}^2 = 159577/385769$ & $= \sqrt{\frac{159577}{385769}}$ & $0.643163642$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{11}
 
 \bibitem{ClarisseWocjan06}
 L.~Clarisse and P.~Wocjan,
@@ -553,15 +575,21 @@ L.~Clarisse and P.~Wocjan,
 Quantum Inf.\ Comput.\ \textbf{6}(3), 277-288 (2006),
 \href{https://arxiv.org/abs/quant-ph/0504160}{arXiv:quant-ph/0504160}.
 
+\bibitem{Clarisse06}
+L.~Clarisse,
+\emph{Entanglement Distillation; A Discourse on Bound Entanglement in Quantum Information Theory},
+PhD thesis, University of York (2006),
+\href{https://arxiv.org/abs/quant-ph/0612072}{arXiv:quant-ph/0612072}.
+
 \bibitem{WocjanHorodecki05}
 P.~Wocjan and M.~Horodecki,
 \emph{Characterization of combinatorially independent permutation separability criteria},
-Open Syst.\ Inf.\ Dyn.\ \textbf{12}(4), 331-338 (2005),
+Open Syst.\ Inf.\ Dyn.\ \textbf{12}(4), 331-345 (2005),
 \href{https://arxiv.org/abs/quant-ph/0503129}{arXiv:quant-ph/0503129}.
 
 \bibitem{HHH06}
 M.~Horodecki, P.~Horodecki, and R.~Horodecki,
-\emph{Separability of mixed quantum states: linear contractions approach},
+\emph{Separability of mixed quantum states: linear contractions and permutation criteria},
 Open Syst.\ Inf.\ Dyn.\ \textbf{13}(1), 103-111 (2006),
 \href{https://arxiv.org/abs/quant-ph/0206008}{arXiv:quant-ph/0206008}.
 
@@ -579,7 +607,7 @@ Phys.\ Lett.\ A \textbf{223}(1-2), 1-8 (1996),
 
 \bibitem{Rudolph03}
 O.~Rudolph,
-\emph{Some properties of the computable cross norm criterion for separability},
+\emph{Some properties of the computable cross-norm criterion for separability},
 Phys.\ Rev.\ A \textbf{67}, 032312 (2003),
 \href{https://arxiv.org/abs/quant-ph/0212047}{arXiv:quant-ph/0212047}.
 
@@ -600,6 +628,11 @@ C.~H.~Bennett, D.~P.~DiVincenzo, T.~Mor, P.~W.~Shor, J.~A.~Smolin, and B.~M.~Ter
 \emph{Unextendible product bases and bound entanglement},
 Phys.\ Rev.\ Lett.\ \textbf{82}, 5385-5388 (1999),
 \href{https://arxiv.org/abs/quant-ph/9808030}{arXiv:quant-ph/9808030}.
+
+\bibitem{TrureturingCW}
+The Omega Institute,
+\emph{ClarisseWocjanClassification (trureturing formalization blueprint)},
+\url{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/Entanglement/PermutationCriteria/ClarisseWocjanClassification.html}.
 
 \end{thebibliography}
 

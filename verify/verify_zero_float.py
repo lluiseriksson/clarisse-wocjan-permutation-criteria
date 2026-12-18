@@ -16,7 +16,7 @@ import ast
 import os
 import sys
 from fractions import Fraction
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from certs_data import DUAL_Y_CERTS, PRIMAL_HTF_DENOM, PRIMAL_HTF_W
@@ -232,22 +232,45 @@ def burnside_formula(r):
 
 
 def verify_theorem1_bijection():
-    print("[1/5] Verifying Theorem 1: Z2 x Z2 orbit bijection and Burnside count N(r)...")
+    print("[1/5] Verifying Theorem 1: direct S_{2r} permutation-coset bijection & Burnside count N(r)...")
+
+    def fact(n):
+        res = 1
+        for k in range(2, n + 1):
+            res *= k
+        return res
+
+    # Explicit entry-index verification for all sigma in S_{2r} (r = 2, 3, 4):
+    # Using 0-indexed slots 0..2r-1 (so odd 1-based positions are even 0-based indices):
+    # [Lambda_sigma(rho)]_{k_0, ..., k_{2r-1}} = rho_{k_{sigma(0)}, ..., k_{sigma(2r-1)}}.
+    # Input slot j holds output coordinate k_{sigma(j)}, which is a row index iff sigma(j) % 2 == 0,
+    # i.e. R_sigma = {j : sigma(j) is a row position} = sigma^{-1}(O).
     for r in range(2, 5):
         all_idx = frozenset(range(2 * r))
+        coset_counts = {}
+        perm_orbits = set()
+        for sig in permutations(range(2 * r)):
+            R_sig = frozenset(j for j in range(2 * r) if sig[j] % 2 == 0)
+            C_sig = all_idx - R_sig
+            coset_key = frozenset([R_sig, C_sig])
+            coset_counts[coset_key] = coset_counts.get(coset_key, 0) + 1
 
-        def tau_set(A):
-            return frozenset(x ^ 1 for x in A)
+            # Left multiplication by tau (left-to-right composition: (tau * sig)(j) = sig(tau(j)))
+            R_tau_sig = frozenset(j for j in range(2 * r) if sig[j ^ 1] % 2 == 0)
+            assert R_tau_sig == frozenset(x ^ 1 for x in R_sig), "R_{tau*sigma} != tau(R_sigma)"
+            C_tau_sig = all_idx - R_tau_sig
+            orbit = frozenset([coset_key, frozenset([R_tau_sig, C_tau_sig])])
+            perm_orbits.add(orbit)
 
-        bipart_orbits = set()
-        for A_tup in combinations(range(2 * r), r):
-            A = frozenset(A_tup)
-            B = all_idx - A
-            orbit = frozenset([
-                frozenset([A, B]),
-                frozenset([tau_set(A), tau_set(B)]),
-            ])
-            bipart_orbits.add(orbit)
+            # Verify role map (F, L, H, T) on r=2 example sigma = (1 2 3) -> 0-based (1, 2, 0, 3)
+            if r == 2 and sig == (1, 2, 0, 3):
+                assert R_sig == frozenset([1, 2])  # 1-based {2, 3} -> roles (L, F), partial transpose
+
+        expected_cosets = binom(2 * r, r) // 2
+        expected_coset_size = 2 * fact(r) * fact(r)
+        assert len(coset_counts) == expected_cosets
+        assert all(cnt == expected_coset_size for cnt in coset_counts.values())
+
         mapped = set()
         for m in range(r // 2 + 1):
             for H_tup in combinations(range(r), m):
@@ -260,21 +283,26 @@ def verify_theorem1_bijection():
                         for F_tup in combinations(S, k):
                             F = frozenset(F_tup)
                             L = frozenset(S) - F
-                            A = frozenset(
+                            R_set = frozenset(
                                 [2 * p for p in F]
                                 + [2 * p + 1 for p in L]
                                 + [2 * p for p in H]
                                 + [2 * p + 1 for p in H]
                             )
-                            B = all_idx - A
+                            C_set = all_idx - R_set
+                            R_tau = frozenset(x ^ 1 for x in R_set)
+                            C_tau = all_idx - R_tau
                             orbit = frozenset([
-                                frozenset([A, B]),
-                                frozenset([tau_set(A), tau_set(B)]),
+                                frozenset([R_set, C_set]),
+                                frozenset([R_tau, C_tau]),
                             ])
                             mapped.add(orbit)
-        assert mapped == bipart_orbits, f"Bijection mismatch at r={r}"
-        assert len(bipart_orbits) - 1 == burnside_formula(r)
-        print(f"  r={r}: exact bijection with S_{2*r}/T mod tau verified ({len(bipart_orbits)-1} non-trivial classes)")
+        assert mapped == perm_orbits, f"Bijection mismatch at r={r}"
+        assert len(perm_orbits) - 1 == burnside_formula(r)
+        print(
+            f"  r={r}: enumerated all {fact(2*r)} perms in S_{2*r}; {expected_cosets} cosets of size "
+            f"{expected_coset_size}; exact bijection with Omega_{r}/V_4 ({len(perm_orbits)-1} non-trivial classes) PASS"
+        )
 
     for r in range(2, 7):
         cls = cw_classes(r)
@@ -590,6 +618,16 @@ def verify_block6_shifts_filtered():
     assert mat_eq(mat_mul(P_sh, P_sh), P_sh)
     for pt_cfg in [("L", "F", "F"), ("F", "L", "F"), ("F", "F", "L")]:
         assert is_psd_symmetric_descartes(perm3_q(rho_shifts, pt_cfg))
+
+    # Also verify unfiltered Shifts UPB realignment charpoly across all 3 single-realignment orbits:
+    # det(x I - (16 M)^T (16 M)) = x^2 (x^3 - 32 x^2 + 196 x - 256)^2, proving norm > 1 on all 3 cuts!
+    cubic = [Fraction(-256), Fraction(196), Fraction(-32), Fraction(1)]
+    exp_unfilt_cp = poly_mul([Fraction(0), Fraction(0), Fraction(1)], poly_mul(cubic, cubic))
+    for unfilt_cfg in [("H", "T", "F"), ("F", "H", "T"), ("H", "F", "T")]:
+        M_u = mat_scale(Fraction(16), perm3_q(rho_shifts, unfilt_cfg))
+        cp_u = charpoly_faddeev(mat_mul(mat_T(M_u), M_u))
+        assert cp_u == exp_unfilt_cp, f"Unexpected unfiltered Shifts charpoly on {unfilt_cfg}"
+    print("  Unfiltered Shifts UPB: all 3 single-realignment orbits share x^2(x^3-32x^2+196x-256)^2 (norm > 1) PASS")
 
     assert mat_trace(rho_sh) == 1
     assert is_psd_symmetric_descartes(rho_sh)
